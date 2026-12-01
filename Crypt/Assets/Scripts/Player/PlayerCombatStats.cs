@@ -19,7 +19,7 @@ public class PlayerCombatStats : MonoBehaviour
 
     [Header("Base Resources")]
     [SerializeField] private float baseMaxHealth = 100f;
-    [SerializeField] private float baseMaxStamina = 100f;
+    [SerializeField] private float baseMaxStamina = 300f;
 
     [Header("Base Stats")]
     [SerializeField] private List<StatValue> baseStats = new();
@@ -283,6 +283,24 @@ public class PlayerCombatStats : MonoBehaviour
         CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
         Changed?.Invoke();
     }
+
+    public void TakeDamage(float rawDamage, EElements element)
+    {
+        if (rawDamage <= 0f || IsDead) return;
+
+        float resistance = element == EElements.None ? 0f : GetElementalResistance(element);
+
+        float finalDamage = CombatMath.CalculateDamageAfterResistance(rawDamage, resistance);
+
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - finalDamage);
+        Changed?.Invoke();
+
+        Debug.Log(
+            $"{element} hit: {rawDamage:0.##} raw, " +
+            $"{resistance:0.##}% resistance, " +
+            $"{finalDamage:0.##} final.");
+    }
+
 
     public void Heal(float amount)
     {

@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public enum AwarenessState { Passive, Alerted, Aggro }
 
@@ -25,6 +27,12 @@ public class EnemyAI : MonoBehaviour, IDamageable
     [Tooltip("Optional. Passive enemies walk these in order; if empty they wander around their spawn point.")]
     public Transform[] patrolPoints;
 
+    [Header("Perception")]
+    [Tooltip("Turn off for enemies whose head bone shouldn't move (golems, skulls). The body does all the turning instead.")]
+    public bool trackHead = true;
+    [Tooltip("Notices the player inside this radius even outside the vision cone. A clear line is still needed.")]
+    public float proximitySenseRange = 3.5f;
+
     [Header("Runtime State (debug)")]
     public AwarenessState currentState = AwarenessState.Passive;
     public float awarenessMeter;
@@ -43,7 +51,6 @@ public class EnemyAI : MonoBehaviour, IDamageable
     private const float HuntMemoryTime = 12f;          // re-spot within this window of losing the player -> instant Aggro
     private const float AggroPeripheralHalfAngle = 100f;
     private const float AggroSenseRange = 6f;
-    private const float ProximitySenseRange = 2f;
 
     // Hunting
     private const float LoseTrackDelay = 1f;           // grace after sight breaks before the chase can end
@@ -150,6 +157,10 @@ public class EnemyAI : MonoBehaviour, IDamageable
     private bool Urgent => currentState == AwarenessState.Alerted && Time.time - lastAggroTime < UrgentTime;
     private float SearchSpeed => Urgent ? Mathf.Lerp(enemyData.alertedSpeed, enemyData.runSpeed, UrgentSpeedBlend) : enemyData.alertedSpeed;
 
+
+    //Event
+    public event Action HealthChanged;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -176,7 +187,19 @@ public class EnemyAI : MonoBehaviour, IDamageable
             : GameObject.FindWithTag("Player");
 
         if (playerObj != null)
-            InitializeEnemy(playerObj, level);
+        {
+            DungeonManager dungeonManager = FindAnyObjectByType<DungeonManager>();
+            if (dungeonManager != null)
+            {
+                int enemyLevel = dungeonManager.DungeonLevel;
+                enemyLevel += Random.Range(-3, 3);
+                InitializeEnemy(playerObj, enemyLevel);
+            }
+            else
+            {
+                InitializeEnemy(playerObj, level);
+            }
+        }
         else
             Debug.LogError($"[{name}] Could not find the player root. Ensure the player ROOT is tagged 'Player'.");
     }
@@ -211,7 +234,7 @@ public class EnemyAI : MonoBehaviour, IDamageable
     // After animation, so the procedural head turn layers over the Animator pose.
     private void LateUpdate()
     {
-        if (headBone == null || isDead) return;
+        if (!trackHead || headBone == null || isDead) return;
         if (Mathf.Abs(headYaw) < 0.01f && Mathf.Abs(headPitch) < 0.01f) return;
 
         Quaternion look = Quaternion.AngleAxis(headYaw, transform.up) *
@@ -338,6 +361,7 @@ public class EnemyAI : MonoBehaviour, IDamageable
 
         nextDamageTime = Time.time + IFrameTime;
         currentHealth -= damage;
+        HealthChanged?.Invoke();
 
         if (DamageNumberPool.Instance != null)
             DamageNumberPool.Instance.Show(transform.position + Vector3.up * 1.5f, damage);
@@ -361,6 +385,23 @@ public class EnemyAI : MonoBehaviour, IDamageable
 
         if (enemyAnimator != null) enemyAnimator.SetTrigger(DieHash);
         if (rootCollider != null) rootCollider.enabled = false;
+
+        switch (enemyData.EnemyTier)
+        {
+            case EnemyRarity.Weak:
+                PlayerManager.Instance?.TryAddGold(1);
+                break;
+            case EnemyRarity.Medium:
+                PlayerManager.Instance?.TryAddGold(2);
+                break;
+            case EnemyRarity.Strong:
+                PlayerManager.Instance?.TryAddGold(3);
+                break;
+            default:
+                PlayerManager.Instance?.TryAddGold(1);
+                return;
+        }
+
         Destroy(gameObject, DeathDelay);
     }
 
@@ -394,7 +435,7 @@ public class EnemyAI : MonoBehaviour, IDamageable
         if (dist > enemyData.sightRange) return false;
 
         bool engaged = currentState == AwarenessState.Aggro;
-        bool closeSense = dist <= (engaged ? AggroSenseRange : ProximitySenseRange);
+        bool closeSense = dist <= (engaged ? Mathf.Max(AggroSenseRange, proximitySenseRange) : proximitySenseRange);
 
         float halfAngle = enemyData.sightAngle * 0.5f;
         if (engaged) halfAngle = Mathf.Max(halfAngle, AggroPeripheralHalfAngle);
@@ -997,21 +1038,27 @@ public class EnemyAI : MonoBehaviour, IDamageable
             {
                 float yaw = Vector3.SignedAngle(transform.forward, flat, Vector3.up);
 
-                targetYaw = Mathf.Clamp(
-                    yaw,
-                    -AggroHeadMaxYaw,
-                    AggroHeadMaxYaw
-                );
+                if (trackHead)
+                {
+                    targetYaw = Mathf.Clamp(yaw, -AggroHeadMaxYaw, AggroHeadMaxYaw);
+                    targetPitch = Mathf.Clamp(
+                        Mathf.Atan2(aim.y, flat.magnitude) * Mathf.Rad2Deg,
+                        -HeadMaxPitch,
+                        HeadMaxPitch
+                    );
+                }
+                else
+                {
+                    targetYaw = 0f;
+                    targetPitch = 0f;
+                }
 
-                targetPitch = Mathf.Clamp(
-                    Mathf.Atan2(aim.y, flat.magnitude) * Mathf.Rad2Deg,
-                    -HeadMaxPitch,
-                    HeadMaxPitch
-                );
+                // Without head tracking, the body does all the turning.
+                float bodyTurnThreshold = trackHead ? 60f : 5f;
 
                 if (agent.velocity.sqrMagnitude < 0.04f &&
                     !Busy &&
-                    Mathf.Abs(yaw) > 60f)
+                    Mathf.Abs(yaw) > bodyTurnThreshold)
                 {
                     transform.rotation = Quaternion.RotateTowards(
                         transform.rotation,
@@ -1173,6 +1220,9 @@ public class EnemyAI : MonoBehaviour, IDamageable
             prev = next;
         }
         Gizmos.DrawLine(eye, prev);
+
+        // Proximity sense radius
+        Gizmos.DrawWireSphere(transform.position, proximitySenseRange);
 
         if (!Application.isPlaying) return;
 

@@ -12,23 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cc85adb57bdccb4e8c098cbeabd566d, type: 3}
   m_Name: ArcaneSkeletonW
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  EnemyName: ArcaneSkeletonW
+  EnemyName: Warrior
   EnemyTier: 0
   EnemyPrefab: {fileID: 3828667898901959730, guid: 903e35e330e2fba45b96c438ff4dc900, type: 3}
   element: 6
   weaponPrefab: {fileID: 8498560946472604914, guid: 73054e95fc51d634fbd97bcebe48e72d, type: 3}
   weaponPosition: {x: 0.02, y: 0, z: -0.12}
   weaponRotation: {x: 0, y: -20, z: 0}
-  combatRange: 1.5
+  combatRange: 1
   maxHealth: 50
   damage: 8
-  walkSpeed: 1.5
-  runSpeed: 3.5
+  walkSpeed: 2
+  runSpeed: 7.5
   alertedSpeed: 2.2
-  sightRange: 10
+  sightRange: 20
   sightAngle: 90
   noticeTime: 1.2
-  forgetTime: 4
+  forgetTime: 10
   maxLevel: 60
   healthGrowth: 0.15
   damageGrowth: 0.1

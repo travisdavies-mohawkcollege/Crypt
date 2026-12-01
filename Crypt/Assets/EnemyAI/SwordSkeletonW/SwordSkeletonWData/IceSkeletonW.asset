@@ -12,23 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cc85adb57bdccb4e8c098cbeabd566d, type: 3}
   m_Name: IceSkeletonW
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  EnemyName: IceSkeletonW
+  EnemyName: Warrior
   EnemyTier: 0
   EnemyPrefab: {fileID: 2093377504296475440, guid: c098461085f0afd4ab3b61e7e2bf11c4, type: 3}
   element: 1
   weaponPrefab: {fileID: 8498560946472604914, guid: 1a48896fbc262284883c90a3351de664, type: 3}
   weaponPosition: {x: 0.02, y: 0, z: -0.12}
   weaponRotation: {x: 0, y: -20, z: 0}
-  combatRange: 1.5
+  combatRange: 1
   maxHealth: 50
   damage: 8
-  walkSpeed: 1.5
-  runSpeed: 3.5
+  walkSpeed: 2
+  runSpeed: 7.5
   alertedSpeed: 2.2
-  sightRange: 0
+  sightRange: 20
   sightAngle: 90
   noticeTime: 1.2
-  forgetTime: 4
+  forgetTime: 10
   maxLevel: 60
   healthGrowth: 0.15
   damageGrowth: 0.1
