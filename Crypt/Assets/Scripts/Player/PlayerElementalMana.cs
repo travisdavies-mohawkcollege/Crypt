@@ -22,6 +22,7 @@ public class PlayerElementalMana : MonoBehaviour
             if (element == EElements.None || pools.Exists(pool => pool.element == element)) continue;
             pools.Add(new ElementalManaPool { element = element });
         }
+        RestoreAll(100);
     }
 
     public bool TrySpend(EElements element, float amount)

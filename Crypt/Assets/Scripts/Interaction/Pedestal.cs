@@ -11,19 +11,16 @@ public class Pedestal : MonoBehaviour, IInteractable
     public int runeOnPedastal = 0;
 
 
-    
+
     public void Interact(PlayerController player)
     {
-        // The panel receives this pedestal so its selection is written back to the correct slot.
-        player.runeSelectionCanvas.SetActive(true);
-        player.SetCursorLocked(false);
         player.ActivateRunePanel(this, runeOnPedastal);
     }
 
     public void Update()
     {
         // Keep the pedestal's physical rune indicator synchronized with its stored rune ID.
-        if(runeOnPedastal != 0)
+        if (runeOnPedastal != 0)
         {
             rune.SetActive(true);
         }

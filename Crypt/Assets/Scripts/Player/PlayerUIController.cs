@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,6 +25,8 @@ public class PlayerUIController : MonoBehaviour
     private InventoryComponent inventoryComponent;
 
     public GameObject RuneSelectionCanvas => runeSelectionCanvas;
+    private readonly List<IPlayerMenu> menuStack = new();
+    public bool IsAnyMenuOpen => menuStack.Count > 0;
 
     private void Awake()
     {
@@ -33,7 +36,7 @@ public class PlayerUIController : MonoBehaviour
 
     private void Start()
     {
-        SetCursorLocked(true);
+        RefreshInputState();
     }
 
     private void OnEnable()
@@ -58,40 +61,51 @@ public class PlayerUIController : MonoBehaviour
     {
         if (!inventoryAction.action.WasPressedThisFrame()) return;
 
-        bool opening = !inventoryCanvas.activeSelf;
+        if (inventoryCanvas.activeSelf)
+        {
+            inventoryUI.CloseMenu();
+            return;
+        }
 
-        inventoryCanvas.SetActive(opening);
-        SetCursorLocked(!opening);
-
-        if (!opening) return;
+        if (isPaused || IsAnyMenuOpen) return;
 
         if (inventoryComponent == null || !inventoryComponent.HasInventory)
         {
             Debug.LogError("Player does not have a bound inventory.");
-
-            inventoryCanvas.SetActive(false);
-            SetCursorLocked(true);
             return;
         }
 
+        inventoryCanvas.SetActive(true);
+        RegisterMenu(inventoryUI);
         inventoryUI.BindInventory(inventoryComponent.Inventory);
     }
 
     private void HandlePause()
     {
-        if(!pauseAction.action.WasCompletedThisFrame()) return;
+        if (!pauseAction.action.WasPressedThisFrame()) return;
+
+        if (isPaused && settingsMenu.activeSelf)
+        {
+            OpenPauseMenu();
+            return;
+        }
+
+        if (TryCloseTopMenu()) return;
+
         TogglePause();
     }
 
-    public void OpenOtherInventory(
-        InventoryComponent otherInventoryComponent)
+    public void OpenOtherInventory(InventoryComponent otherInventoryComponent)
     {
-        SetCursorLocked(false);
-        inventoryCanvas.SetActive(true);
+        if (otherInventoryComponent == null || !otherInventoryComponent.HasInventory)
+        {
+            return;
+        }
 
-        inventoryUI.BindInventory(
-            otherInventoryComponent.Inventory,
-            inventoryComponent.Inventory);
+        inventoryCanvas.SetActive(true);
+        RegisterMenu(inventoryUI);
+
+        inventoryUI.BindInventory(otherInventoryComponent.Inventory, inventoryComponent.Inventory);
     }
 
     public void OpenRuneSelection(
@@ -129,9 +143,14 @@ public class PlayerUIController : MonoBehaviour
         isPaused = !isPaused;
 
         pauseMenuCanvas.SetActive(isPaused);
-        if(pauseMenuCanvas.activeSelf) OpenPauseMenu();
+
+        if (isPaused)
+        {
+            OpenPauseMenu();
+        }
+
         Time.timeScale = isPaused ? 0f : 1f;
-        SetCursorLocked(!isPaused);
+        RefreshInputState();
     }
 
     public void Unpause()
@@ -139,7 +158,7 @@ public class PlayerUIController : MonoBehaviour
         isPaused = false;
         pauseMenuCanvas.SetActive(false);
         Time.timeScale = 1f;
-        SetCursorLocked(true);
+        RefreshInputState();
     }
     public void OpenPauseMenu()
     {
@@ -160,5 +179,55 @@ public class PlayerUIController : MonoBehaviour
 #else
             Application.Quit();
 #endif
+    }
+
+    //menu stack handling 
+    public void RegisterMenu(IPlayerMenu menu)
+    {
+        if (menu == null) return;
+
+        menuStack.Remove(menu);
+        menuStack.Add(menu);
+
+        if (menu is MonoBehaviour behaviour && behaviour != null)
+        {
+            behaviour.transform.SetAsLastSibling();
+        }
+
+        RefreshInputState();
+    }
+
+    public void UnregisterMenu(IPlayerMenu menu)
+    {
+        if (menu == null) return;
+
+        menuStack.Remove(menu);
+        RefreshInputState();
+    }
+
+    private bool TryCloseTopMenu()
+    {
+        while (menuStack.Count > 0)
+        {
+            int topIndex = menuStack.Count - 1;
+            IPlayerMenu menu = menuStack[topIndex];
+
+            menuStack.RemoveAt(topIndex);
+
+            if (menu is MonoBehaviour behaviour && behaviour != null)
+            {
+                menu.CloseMenu();
+                RefreshInputState();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void RefreshInputState()
+    {
+        bool menuOpen = menuStack.Count > 0 || isPaused;
+        SetCursorLocked(!menuOpen);
     }
 }

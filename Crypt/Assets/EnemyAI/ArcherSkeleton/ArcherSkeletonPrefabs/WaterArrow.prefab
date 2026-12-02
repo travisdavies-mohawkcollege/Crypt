@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2310673085840556676}
   - component: {fileID: 2928652606798506285}
   - component: {fileID: -1818565520338358324}
-  - component: {fileID: 1407429793081164274}
+  - component: {fileID: 5065652476037150470}
   m_Layer: 0
   m_Name: WaterArrow
   m_TagString: Untagged
@@ -140,8 +140,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &1407429793081164274
-BoxCollider:
+--- !u!136 &5065652476037150470
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -158,9 +158,11 @@ BoxCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.051024016, y: 0.013699999, z: 0.77494514}
-  m_Center: {x: 0, y: 0.0000000037252903, z: -0.1206764}
+  serializedVersion: 2
+  m_Radius: 0.008684248
+  m_Height: 0.75983524
+  m_Direction: 2
+  m_Center: {x: -0.001301378, y: -0.0008316636, z: -0.12823129}
 --- !u!1001 &4559828869424980855
 PrefabInstance:
   m_ObjectHideFlags: 0

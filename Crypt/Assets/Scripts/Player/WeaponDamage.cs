@@ -71,4 +71,15 @@ public class WeaponDamage : MonoBehaviour
         coefficient = 0f;
         return false;
     }
+
+    public bool TryGetPreviewDamage(int upgradeLevel, Rarity rarity, PlayerAttacks attack, out float damage)
+    {
+        damage = 0f;
+
+        if(stats == null || !FindAttackCoefficient(attack, out float coefficient)) return false;
+
+        float baseDamage = stats.GetBaseDamage(upgradeLevel, rarity);
+        damage = baseDamage * coefficient;
+        return true;
+    }
 }

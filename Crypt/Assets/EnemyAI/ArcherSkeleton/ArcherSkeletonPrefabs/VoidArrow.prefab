@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2310673085840556676}
   - component: {fileID: 1229044734739628926}
   - component: {fileID: -8329175305171298118}
-  - component: {fileID: 4483389920991375761}
+  - component: {fileID: -6494889078740341208}
   m_Layer: 0
   m_Name: VoidArrow
   m_TagString: Untagged
@@ -140,8 +140,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &4483389920991375761
-BoxCollider:
+--- !u!136 &-6494889078740341208
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -158,9 +158,11 @@ BoxCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.051024016, y: 0.013699999, z: 0.77494514}
-  m_Center: {x: 0, y: 0.0000000037252903, z: -0.1206764}
+  serializedVersion: 2
+  m_Radius: 0.008684248
+  m_Height: 0.75983524
+  m_Direction: 2
+  m_Center: {x: -0.001301378, y: -0.0008316636, z: -0.12823129}
 --- !u!1001 &7748887942894202010
 PrefabInstance:
   m_ObjectHideFlags: 0

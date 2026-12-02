@@ -50,9 +50,21 @@ public class EnemyData : ScriptableObject
 
         EnemyStats stats = new EnemyStats();
         //stats.maxHealth = maxHealth * (1f + healthGrowth * bonusLevels);
-        if(EnemyName == "Archer" || EnemyName =="Mage") stats.maxHealth = EnemyHealthScaling.GetRangedSkeletonHP(level);
+        if (EnemyName == "Archer" || EnemyName == "Mage") stats.maxHealth = EnemyHealthScaling.GetRangedSkeletonHP(level);
         else stats.maxHealth = EnemyHealthScaling.GetMeleeSkeletonHP(level);
-        stats.damage = damage * (1f + damageGrowth * bonusLevels);
+        //stats.damage = damage * (1f + damageGrowth * bonusLevels);
+        if (EnemyName == "Archer")
+        {
+            stats.damage = EnemyDamageCalculator.GetSkeletonArcherDamage(level);
+        }
+        else if (EnemyName == "Mage")
+        {
+            stats.damage = EnemyDamageCalculator.GetSkeletonMageDamage(level);
+        }
+        else
+        {
+            stats.damage = EnemyDamageCalculator.GetMeleeSkeletonDamage(level);
+        }
         return stats;
     }
 }

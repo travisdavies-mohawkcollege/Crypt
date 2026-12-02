@@ -10,7 +10,7 @@ public class ShopListing
     public int price;
 }
 
-public class Shop : MonoBehaviour
+public class Shop : MonoBehaviour, IPlayerMenu
 {
     [Header("UI")]
     [SerializeField] private GameObject shopCanvas;
@@ -41,11 +41,20 @@ public class Shop : MonoBehaviour
     private void OnDisable()
     {
         UnsubscribeFromInventory();
+
+        if (playerUI != null)
+        {
+            playerUI.UnregisterMenu(this);
+        }
     }
 
     public void Open(PlayerController interactingPlayer)
     {
-        if (interactingPlayer == null || VendorProgress.Instance == null) return;
+        if (interactingPlayer == null || PlayerManager.Instance == null || VendorProgress.Instance == null)
+        {
+            return;
+        }
+
         if (!VendorProgress.Instance.IsUnlocked) return;
 
         player = interactingPlayer;
@@ -53,22 +62,24 @@ public class Shop : MonoBehaviour
         playerInventory = PlayerManager.Instance.PlayerInventory;
 
         shopCanvas.SetActive(true);
-
-        if (playerUI != null) playerUI.SetCursorLocked(false);
+        playerUI.RegisterMenu(this);
 
         SubscribeToInventory();
         RebuildShop();
         RefreshGold();
-
-        if (feedbackText != null) feedbackText.text = string.Empty;
     }
 
     public void Close()
     {
+        CloseMenu();
+    }
+
+    public void CloseMenu()
+    {
         UnsubscribeFromInventory();
 
+        if (playerUI != null) playerUI.UnregisterMenu(this);
         if (shopCanvas != null) shopCanvas.SetActive(false);
-        if (playerUI != null) playerUI.SetCursorLocked(true);
 
         player = null;
         playerUI = null;

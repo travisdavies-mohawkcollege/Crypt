@@ -16,10 +16,13 @@ public class PlayerCombatStats : MonoBehaviour
     [Header("References")]
     [SerializeField] private ItemCatalog itemCatalog;
     [SerializeField] private StatScalingTable statScalingTable;
+    [SerializeField] private GearScalingConfig gearScaling;
 
     [Header("Base Resources")]
     [SerializeField] private float baseMaxHealth = 100f;
     [SerializeField] private float baseMaxStamina = 300f;
+    private const float ArmorResistancePerPoint = 0.014f;
+    private float healthPercentBonus;
 
     [Header("Base Stats")]
     [SerializeField] private List<StatValue> baseStats = new();
@@ -96,6 +99,7 @@ public class PlayerCombatStats : MonoBehaviour
         stats.Clear();
         elementalAttack.Clear();
         elementalResistance.Clear();
+        healthPercentBonus = 0f;
 
         baseMaxHealth = CalculatePlayerMaxHP(PlayerManager.Instance.playerLevel);
 
@@ -121,6 +125,9 @@ public class PlayerCombatStats : MonoBehaviour
         }
 
         AddEquipmentStats();
+
+        float healthBeforePercent = GetStat(StatType.Health);
+        stats[StatType.Health] = healthBeforePercent * (1f + healthPercentBonus / 100f);
 
         if (!initialized)
         {
@@ -154,19 +161,37 @@ public class PlayerCombatStats : MonoBehaviour
     private string BuildStatsText()
     {
         StringBuilder text = new();
-        text.AppendLine($"Health: {CurrentHealth:0.##} / {MaxHealth:0.##}");
-        text.AppendLine($"Stamina: {CurrentStamina:0.##} / {MaxStamina:0.##}");
-        text.AppendLine();
-        text.AppendLine("General Stats:");
+        int playerLevel = PlayerManager.Instance != null ? PlayerManager.Instance.playerLevel : 1;
+        float armor = GetStat(StatType.Armor);
+        float armorResistance = armor * ArmorResistancePerPoint;
+        float staminaBonus = Mathf.Max(0f, MaxStamina - baseMaxStamina);
 
-        foreach (StatType statType in Enum.GetValues(typeof(StatType)))
-        {
-            if (statType == StatType.None || statType == StatType.Health || statType == StatType.BonusStamina || statType == StatType.EAttack || statType == StatType.EResist) continue;
-            text.AppendLine($"{statType}: {GetStat(statType):0.##}");
-        }
+        text.AppendLine($"<b>Level {playerLevel}</b>");
+        text.AppendLine();
+
+        text.AppendLine("<b>Resources</b>");
+        text.AppendLine($"Health: {CurrentHealth:N0} / {MaxHealth:N0}");
+        if(healthPercentBonus > 0f) text.AppendLine($"Health Bonus: +{healthPercentBonus:0.##}%");
+        text.AppendLine($"Stamina: {CurrentStamina:N0} / {MaxStamina:N0}");
+        if(staminaBonus > 0f) text.AppendLine($"Stamina Bonus: +{staminaBonus:N0}");
 
         text.AppendLine();
-        text.AppendLine("Elemental Stats:");
+        text.AppendLine("<b>Defense</b>");
+        text.AppendLine($"Armor: {armor:N0}");
+        text.AppendLine($"All-Element Resistance: {armorResistance:0.##}%");
+
+        text.AppendLine();
+        text.AppendLine("<b>Combat & Utility</b>");
+        text.AppendLine($"Crit Chance: {GetStat(StatType.CritChance):0.##}%");
+        text.AppendLine($"Crit Damage Bonus: +{GetStat(StatType.CritDamage):0.##}%");
+        text.AppendLine($"Luck: +{GetStat(StatType.Luck):0.##}%");
+        text.AppendLine($"Movement Speed Bonus: +{GetStat(StatType.MoveSpeedPercent):0.##}%");
+
+        float flatMoveSpeed = GetStat(StatType.MoveSpeed);
+        if(!Mathf.Approximately(flatMoveSpeed, 0f)) text.AppendLine($"Flat Movement Speed: +{flatMoveSpeed:0.##}");
+
+        text.AppendLine();
+        text.AppendLine("<b>Elemental Bonuses</b>");
 
         bool hasElementalStats = false;
 
@@ -179,13 +204,39 @@ public class PlayerCombatStats : MonoBehaviour
 
             if (Mathf.Approximately(attack, 0f) && Mathf.Approximately(resistance, 0f)) continue;
 
-            text.AppendLine($"{element}: Attack {attack:0.##}, Resistance {resistance:0.##}");
+            float rawTotalResistance = armorResistance + resistance;
+            float finalResistance = Mathf.Clamp(rawTotalResistance, -100f, 80f);
+            string line = $"<b>{element}</b>\nDamage +{attack:0.##}%   Resist +{resistance:0.##}%\nTotal Resistance {finalResistance:0.##}%";
+
+            if(rawTotalResistance > 80f) line += $" ({rawTotalResistance:0.##}% before cap)";
+
+            text.AppendLine(ColorizeElement(line, element));
             hasElementalStats = true;
         }
 
-        if (!hasElementalStats) text.AppendLine("None");
+        if (!hasElementalStats) text.AppendLine("No elemental augments equipped.");
 
         return text.ToString().TrimEnd();
+    }
+
+    private string ColorizeElement(string text, EElements element)
+    {
+        Color color = element switch
+        {
+            EElements.Fire => Color.red,
+            EElements.Ice => Color.teal,
+            EElements.Air => Color.limeGreen,
+            EElements.Lightning => Color.yellow,
+            EElements.Water => Color.cyan,
+            EElements.Stone => new Color(0.65f, 0.42f, 0.2f),
+            EElements.Nature => Color.green,
+            EElements.Arcane => Color.magenta,
+            EElements.Void => new Color(0.5f, 0.2f, 0.8f),
+            EElements.Light => Color.white,
+            _ => Color.white
+        };
+
+        return $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{text}</color>";
     }
 
     private void AddEquipmentStats()
@@ -214,6 +265,9 @@ public class PlayerCombatStats : MonoBehaviour
                 continue;
             }
 
+            float armor = gearScaling.GetBaseArmor(generatedItem.upgradeLevel, definition.ItemRarity);
+            AddStat(StatType.Armor, armor);
+
             AddItemBaseStats(definition);
             AddGeneratedBonuses(generatedItem, definition);
         }
@@ -226,13 +280,14 @@ public class PlayerCombatStats : MonoBehaviour
         foreach (StatValue stat in definition.baseStats)
         {
             if (stat == null) continue;
+            if (stat.statType == StatType.Armor) continue;
+
             AddStat(stat.statType, definition.ItemElement, stat.value);
         }
     }
 
     private void AddGeneratedBonuses(GeneratedItem generatedItem, ItemDefinition definition)
     {
-        // Generated bonuses store identities; their numeric values come from rarity scaling.
         if (generatedItem?.bonusStats == null || statScalingTable == null) return;
 
         foreach (GeneratedBonus bonus in generatedItem.bonusStats)
@@ -240,6 +295,13 @@ public class PlayerCombatStats : MonoBehaviour
             if (bonus == null || bonus.statType == StatType.None) continue;
 
             float value = statScalingTable.GetBonusValue(bonus.statType, definition.ItemRarity);
+
+            if (bonus.statType == StatType.Health)
+            {
+                healthPercentBonus += value;
+                continue;
+            }
+
             AddStat(bonus.statType, bonus.element, value);
         }
     }
@@ -313,16 +375,20 @@ public class PlayerCombatStats : MonoBehaviour
     {
         if (rawDamage <= 0f || IsDead) return;
 
-        float resistance = element == EElements.None ? 0f : GetElementalResistance(element);
+        float armorResistance = GetStat(StatType.Armor) * ArmorResistancePerPoint;
+        float elementalResistance = element == EElements.None ? 0f : GetElementalResistance(element);
+        float totalResistance = armorResistance + elementalResistance;
 
-        float finalDamage = CombatMath.CalculateDamageAfterResistance(rawDamage, resistance);
+        float finalDamage = CombatMath.CalculateDamageAfterResistance(rawDamage, totalResistance);
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - finalDamage);
         Changed?.Invoke();
 
         Debug.Log(
             $"{element} hit: {rawDamage:0.##} raw, " +
-            $"{resistance:0.##}% resistance, " +
+            $"{armorResistance:0.##}% armor resistance, " +
+            $"{elementalResistance:0.##}% elemental resistance, " +
+            $"{totalResistance:0.##}% total resistance, " +
             $"{finalDamage:0.##} final.");
     }
 

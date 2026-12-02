@@ -21,6 +21,9 @@ public class MageCombat : EnemyCombat
     [Min(0.05f)] public float chargeDuration = 1.2f;
     [Range(0f, 1f)] public float startScale = 0.2f;
 
+    [Header("Homing")]
+    [Min(0.1f)] public float orbSpeed = 12f;
+    [Min(0f)] public float orbTurnRate = 45f;
     private float CastRange => castRange > 0f ? castRange : AttackRange;
 
     private EnemyProjectile orb;
@@ -126,7 +129,12 @@ public class MageCombat : EnemyCombat
 
         orb.arcHeightRatio = 0f; // Forces shooting straight for the projectile
 
-        orb.Launch(Player, GetBodyAimPoint(), EnemyDamage, ai.Data.element, transform);
+        //orb.Launch(Player, GetBodyAimPoint(), EnemyDamage, ai.Data.element, transform);
+
+        orb.speed = orbSpeed;
+        orb.turnRate = orbTurnRate;
+        orb.arcHeightRatio = 0f;
+        orb.Launch(Player, GetPlayerBodyAimPoint(aimHeightOffset), EnemyDamage, ai.Data.element, transform);
         orb = null;
 
         // Cooldown starts after the projectile shoots
