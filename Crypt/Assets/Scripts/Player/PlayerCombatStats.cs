@@ -43,18 +43,21 @@ public class PlayerCombatStats : MonoBehaviour
     private void OnEnable()
     {
         SubscribeToEquipmentChanges();
+        SubscribeToPlayerLevel();
         RebuildStats();
     }
 
     private void Start()
     {
         SubscribeToEquipmentChanges();
+        SubscribeToPlayerLevel();
         RebuildStats();
     }
 
     private void OnDisable()
     {
         if (PlayerManager.Instance != null) PlayerManager.Instance.PlayerEquipment.Changed -= HandleEquipmentChanged;
+        if (PlayerManager.Instance != null) PlayerManager.Instance.LevelUp -= PlayerLevelUp;
     }
 
     private void SubscribeToEquipmentChanges()
@@ -64,11 +67,24 @@ public class PlayerCombatStats : MonoBehaviour
         PlayerManager.Instance.PlayerEquipment.Changed += HandleEquipmentChanged;
     }
 
+    private void SubscribeToPlayerLevel()
+    {
+        if (PlayerManager.Instance == null) return;
+        PlayerManager.Instance.LevelUp -= PlayerLevelUp;
+        PlayerManager.Instance.LevelUp += PlayerLevelUp;
+    }
+
     private void HandleEquipmentChanged()
     {
         // Equipment changes rebuild derived totals while preserving current resource amounts.
         RebuildStats();
         LogCurrentStats();
+    }
+
+    private void PlayerLevelUp()
+    {
+        RebuildStats();
+        CurrentHealth = MaxHealth;
     }
 
     public void RebuildStats()
@@ -80,6 +96,8 @@ public class PlayerCombatStats : MonoBehaviour
         stats.Clear();
         elementalAttack.Clear();
         elementalResistance.Clear();
+
+        baseMaxHealth = CalculatePlayerMaxHP(PlayerManager.Instance.playerLevel);
 
         AddStat(StatType.Health, baseMaxHealth);
         AddStat(StatType.BonusStamina, baseMaxStamina);
@@ -119,6 +137,13 @@ public class PlayerCombatStats : MonoBehaviour
         }
 
         Changed?.Invoke();
+    }
+
+    public int CalculatePlayerMaxHP(int level)
+    {
+        level = Mathf.Clamp(level, 1, 50);
+
+        return Mathf.RoundToInt(100f * Mathf.Pow(1000f, (level - 1f) / 49f));
     }
 
     public void LogCurrentStats()

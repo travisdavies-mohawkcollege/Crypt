@@ -1,0 +1,246 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc905247d8edd546963ef2cb734ae63, type: 3}
+  m_Name: WeaponDamageScaling
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponScalingConfig
+  rawWeaponDamages:
+  - upgradeLevel: 0
+    rarity: 0
+    baseDamage: 50
+  - upgradeLevel: 1
+    rarity: 0
+    baseDamage: 55
+  - upgradeLevel: 2
+    rarity: 0
+    baseDamage: 60
+  - upgradeLevel: 3
+    rarity: 0
+    baseDamage: 66
+  - upgradeLevel: 4
+    rarity: 0
+    baseDamage: 72
+  - upgradeLevel: 5
+    rarity: 0
+    baseDamage: 79
+  - upgradeLevel: 6
+    rarity: 0
+    baseDamage: 87
+  - upgradeLevel: 7
+    rarity: 0
+    baseDamage: 95
+  - upgradeLevel: 8
+    rarity: 0
+    baseDamage: 104
+  - upgradeLevel: 9
+    rarity: 0
+    baseDamage: 114
+  - upgradeLevel: 10
+    rarity: 0
+    baseDamage: 125
+  - upgradeLevel: 0
+    rarity: 10
+    baseDamage: 81
+  - upgradeLevel: 1
+    rarity: 10
+    baseDamage: 91
+  - upgradeLevel: 2
+    rarity: 10
+    baseDamage: 104
+  - upgradeLevel: 3
+    rarity: 10
+    baseDamage: 117
+  - upgradeLevel: 4
+    rarity: 10
+    baseDamage: 133
+  - upgradeLevel: 5
+    rarity: 10
+    baseDamage: 151
+  - upgradeLevel: 6
+    rarity: 10
+    baseDamage: 171
+  - upgradeLevel: 7
+    rarity: 10
+    baseDamage: 194
+  - upgradeLevel: 8
+    rarity: 10
+    baseDamage: 220
+  - upgradeLevel: 9
+    rarity: 10
+    baseDamage: 249
+  - upgradeLevel: 10
+    rarity: 10
+    baseDamage: 282
+  - upgradeLevel: 0
+    rarity: 20
+    baseDamage: 161
+  - upgradeLevel: 1
+    rarity: 20
+    baseDamage: 189
+  - upgradeLevel: 2
+    rarity: 20
+    baseDamage: 222
+  - upgradeLevel: 3
+    rarity: 20
+    baseDamage: 260
+  - upgradeLevel: 4
+    rarity: 20
+    baseDamage: 306
+  - upgradeLevel: 5
+    rarity: 20
+    baseDamage: 359
+  - upgradeLevel: 6
+    rarity: 20
+    baseDamage: 422
+  - upgradeLevel: 7
+    rarity: 20
+    baseDamage: 496
+  - upgradeLevel: 8
+    rarity: 20
+    baseDamage: 582
+  - upgradeLevel: 9
+    rarity: 20
+    baseDamage: 684
+  - upgradeLevel: 10
+    rarity: 20
+    baseDamage: 803
+  - upgradeLevel: 0
+    rarity: 30
+    baseDamage: 407
+  - upgradeLevel: 1
+    rarity: 30
+    baseDamage: 494
+  - upgradeLevel: 2
+    rarity: 30
+    baseDamage: 600
+  - upgradeLevel: 3
+    rarity: 30
+    baseDamage: 729
+  - upgradeLevel: 4
+    rarity: 30
+    baseDamage: 885
+  - upgradeLevel: 5
+    rarity: 30
+    baseDamage: 1076
+  - upgradeLevel: 6
+    rarity: 30
+    baseDamage: 1307
+  - upgradeLevel: 7
+    rarity: 30
+    baseDamage: 1587
+  - upgradeLevel: 8
+    rarity: 30
+    baseDamage: 1928
+  - upgradeLevel: 9
+    rarity: 30
+    baseDamage: 2343
+  - upgradeLevel: 10
+    rarity: 30
+    baseDamage: 2846
+  - upgradeLevel: 0
+    rarity: 40
+    baseDamage: 1319
+  - upgradeLevel: 1
+    rarity: 40
+    baseDamage: 1643
+  - upgradeLevel: 2
+    rarity: 40
+    baseDamage: 2047
+  - upgradeLevel: 3
+    rarity: 40
+    baseDamage: 2550
+  - upgradeLevel: 4
+    rarity: 40
+    baseDamage: 3176
+  - upgradeLevel: 5
+    rarity: 40
+    baseDamage: 3957
+  - upgradeLevel: 6
+    rarity: 40
+    baseDamage: 4929
+  - upgradeLevel: 7
+    rarity: 40
+    baseDamage: 6140
+  - upgradeLevel: 8
+    rarity: 40
+    baseDamage: 7649
+  - upgradeLevel: 9
+    rarity: 40
+    baseDamage: 9529
+  - upgradeLevel: 10
+    rarity: 40
+    baseDamage: 11870
+  - upgradeLevel: 0
+    rarity: 50
+    baseDamage: 4974
+  - upgradeLevel: 1
+    rarity: 50
+    baseDamage: 6378
+  - upgradeLevel: 2
+    rarity: 50
+    baseDamage: 8177
+  - upgradeLevel: 3
+    rarity: 50
+    baseDamage: 10483
+  - upgradeLevel: 4
+    rarity: 50
+    baseDamage: 13440
+  - upgradeLevel: 5
+    rarity: 50
+    baseDamage: 17232
+  - upgradeLevel: 6
+    rarity: 50
+    baseDamage: 22093
+  - upgradeLevel: 7
+    rarity: 50
+    baseDamage: 28325
+  - upgradeLevel: 8
+    rarity: 50
+    baseDamage: 36315
+  - upgradeLevel: 9
+    rarity: 50
+    baseDamage: 46559
+  - upgradeLevel: 10
+    rarity: 50
+    baseDamage: 59693
+  - upgradeLevel: 0
+    rarity: 60
+    baseDamage: 22619
+  - upgradeLevel: 1
+    rarity: 60
+    baseDamage: 29847
+  - upgradeLevel: 2
+    rarity: 60
+    baseDamage: 39383
+  - upgradeLevel: 3
+    rarity: 60
+    baseDamage: 51966
+  - upgradeLevel: 4
+    rarity: 60
+    baseDamage: 68569
+  - upgradeLevel: 5
+    rarity: 60
+    baseDamage: 90478
+  - upgradeLevel: 6
+    rarity: 60
+    baseDamage: 119386
+  - upgradeLevel: 7
+    rarity: 60
+    baseDamage: 157531
+  - upgradeLevel: 8
+    rarity: 60
+    baseDamage: 207863
+  - upgradeLevel: 9
+    rarity: 60
+    baseDamage: 274277
+  - upgradeLevel: 10
+    rarity: 60
+    baseDamage: 361911
