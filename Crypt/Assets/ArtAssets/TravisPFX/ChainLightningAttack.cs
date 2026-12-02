@@ -40,12 +40,13 @@ public class ChainLightningAttack : MonoBehaviour, IAttack
         lightningEffect.Play(shootingPoint, targets);
     }
 
-    public void TryFire()
+    public bool TryFire()
     {
-        if (Time.time < nextFireTime) return;
+        if (Time.time < nextFireTime) return false;
 
         nextFireTime = Time.time + fireInterval;
         Fire();
+        return true;
     }
 
     public void SetDamage(float damage)

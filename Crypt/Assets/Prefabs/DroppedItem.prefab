@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 137.71623, y: 10.201, z: 126.16638}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7346664664611041540}
@@ -339,6 +339,7 @@ MonoBehaviour:
     m_ColorSpace: 0
     m_NumColorKeys: 5
     m_NumAlphaKeys: 2
+  lootBeamWorldRotation: {x: -90, y: 0, z: 0}
 --- !u!54 &3609866439763034587
 Rigidbody:
   m_ObjectHideFlags: 0

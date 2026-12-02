@@ -73,7 +73,7 @@ public class DungeonManager : MonoBehaviour
         // Room generation must finish before enemy spawn points are collected by the director.
         generator.GenerateDungeon();
         generator.IntializeChests();
-        //backgroundDungeonGenerator.GenerateDungeon();
+        backgroundDungeonGenerator.GenerateDungeon();
         director.InitializeDirector(EnemyAllowance);
         director.ToggleDirector(true);
         director.SpawnEnemies();
