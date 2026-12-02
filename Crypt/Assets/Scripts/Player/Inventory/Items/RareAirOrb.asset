@@ -28,6 +28,6 @@ MonoBehaviour:
   baseStats:
   - statType: 10
     value: 12
-  allowedBonusStats: 4600000050000000i
+  allowedBonusStats: 0a0000001e000000280000003c00000046000000500000005a00000064000000i
   EquipSlot: 2800000032000000i
   ItemElement: 60

@@ -1,0 +1,246 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f96e2c117c1ac94b8d334d11d0920c7, type: 3}
+  m_Name: GearScaling
+  m_EditorClassIdentifier: Assembly-CSharp::GearScalingConfig
+  gearArmorRatings:
+  - upgradeLevel: 0
+    rarity: 0
+    baseArmor: 30
+  - upgradeLevel: 1
+    rarity: 0
+    baseArmor: 33
+  - upgradeLevel: 2
+    rarity: 0
+    baseArmor: 36
+  - upgradeLevel: 3
+    rarity: 0
+    baseArmor: 40
+  - upgradeLevel: 4
+    rarity: 0
+    baseArmor: 44
+  - upgradeLevel: 5
+    rarity: 0
+    baseArmor: 48
+  - upgradeLevel: 6
+    rarity: 0
+    baseArmor: 53
+  - upgradeLevel: 7
+    rarity: 0
+    baseArmor: 59
+  - upgradeLevel: 8
+    rarity: 0
+    baseArmor: 64
+  - upgradeLevel: 9
+    rarity: 0
+    baseArmor: 71
+  - upgradeLevel: 10
+    rarity: 0
+    baseArmor: 78
+  - upgradeLevel: 0
+    rarity: 10
+    baseArmor: 60
+  - upgradeLevel: 1
+    rarity: 10
+    baseArmor: 65
+  - upgradeLevel: 2
+    rarity: 10
+    baseArmor: 70
+  - upgradeLevel: 3
+    rarity: 10
+    baseArmor: 75
+  - upgradeLevel: 4
+    rarity: 10
+    baseArmor: 81
+  - upgradeLevel: 5
+    rarity: 10
+    baseArmor: 87
+  - upgradeLevel: 6
+    rarity: 10
+    baseArmor: 94
+  - upgradeLevel: 7
+    rarity: 10
+    baseArmor: 101
+  - upgradeLevel: 8
+    rarity: 10
+    baseArmor: 109
+  - upgradeLevel: 9
+    rarity: 10
+    baseArmor: 118
+  - upgradeLevel: 10
+    rarity: 10
+    baseArmor: 127
+  - upgradeLevel: 0
+    rarity: 20
+    baseArmor: 100
+  - upgradeLevel: 1
+    rarity: 20
+    baseArmor: 107
+  - upgradeLevel: 2
+    rarity: 20
+    baseArmor: 114
+  - upgradeLevel: 3
+    rarity: 20
+    baseArmor: 123
+  - upgradeLevel: 4
+    rarity: 20
+    baseArmor: 131
+  - upgradeLevel: 5
+    rarity: 20
+    baseArmor: 140
+  - upgradeLevel: 6
+    rarity: 20
+    baseArmor: 150
+  - upgradeLevel: 7
+    rarity: 20
+    baseArmor: 161
+  - upgradeLevel: 8
+    rarity: 20
+    baseArmor: 172
+  - upgradeLevel: 9
+    rarity: 20
+    baseArmor: 184
+  - upgradeLevel: 10
+    rarity: 20
+    baseArmor: 197
+  - upgradeLevel: 0
+    rarity: 30
+    baseArmor: 160
+  - upgradeLevel: 1
+    rarity: 30
+    baseArmor: 170
+  - upgradeLevel: 2
+    rarity: 30
+    baseArmor: 180
+  - upgradeLevel: 3
+    rarity: 30
+    baseArmor: 191
+  - upgradeLevel: 4
+    rarity: 30
+    baseArmor: 202
+  - upgradeLevel: 5
+    rarity: 30
+    baseArmor: 215
+  - upgradeLevel: 6
+    rarity: 30
+    baseArmor: 228
+  - upgradeLevel: 7
+    rarity: 30
+    baseArmor: 242
+  - upgradeLevel: 8
+    rarity: 30
+    baseArmor: 256
+  - upgradeLevel: 9
+    rarity: 30
+    baseArmor: 272
+  - upgradeLevel: 10
+    rarity: 30
+    baseArmor: 288
+  - upgradeLevel: 0
+    rarity: 40
+    baseArmor: 240
+  - upgradeLevel: 1
+    rarity: 40
+    baseArmor: 253
+  - upgradeLevel: 2
+    rarity: 40
+    baseArmor: 267
+  - upgradeLevel: 3
+    rarity: 40
+    baseArmor: 281
+  - upgradeLevel: 4
+    rarity: 40
+    baseArmor: 296
+  - upgradeLevel: 5
+    rarity: 40
+    baseArmor: 312
+  - upgradeLevel: 6
+    rarity: 40
+    baseArmor: 329
+  - upgradeLevel: 7
+    rarity: 40
+    baseArmor: 346
+  - upgradeLevel: 8
+    rarity: 40
+    baseArmor: 365
+  - upgradeLevel: 9
+    rarity: 40
+    baseArmor: 384
+  - upgradeLevel: 10
+    rarity: 40
+    baseArmor: 405
+  - upgradeLevel: 0
+    rarity: 50
+    baseArmor: 350
+  - upgradeLevel: 1
+    rarity: 50
+    baseArmor: 365
+  - upgradeLevel: 2
+    rarity: 50
+    baseArmor: 380
+  - upgradeLevel: 3
+    rarity: 50
+    baseArmor: 397
+  - upgradeLevel: 4
+    rarity: 50
+    baseArmor: 414
+  - upgradeLevel: 5
+    rarity: 50
+    baseArmor: 431
+  - upgradeLevel: 6
+    rarity: 50
+    baseArmor: 450
+  - upgradeLevel: 7
+    rarity: 50
+    baseArmor: 469
+  - upgradeLevel: 8
+    rarity: 50
+    baseArmor: 489
+  - upgradeLevel: 9
+    rarity: 50
+    baseArmor: 510
+  - upgradeLevel: 10
+    rarity: 50
+    baseArmor: 531
+  - upgradeLevel: 0
+    rarity: 60
+    baseArmor: 500
+  - upgradeLevel: 1
+    rarity: 60
+    baseArmor: 510
+  - upgradeLevel: 2
+    rarity: 60
+    baseArmor: 520
+  - upgradeLevel: 3
+    rarity: 60
+    baseArmor: 530
+  - upgradeLevel: 4
+    rarity: 60
+    baseArmor: 540
+  - upgradeLevel: 5
+    rarity: 60
+    baseArmor: 550
+  - upgradeLevel: 6
+    rarity: 60
+    baseArmor: 560
+  - upgradeLevel: 7
+    rarity: 60
+    baseArmor: 570
+  - upgradeLevel: 8
+    rarity: 60
+    baseArmor: 580
+  - upgradeLevel: 9
+    rarity: 60
+    baseArmor: 590
+  - upgradeLevel: 10
+    rarity: 60
+    baseArmor: 600

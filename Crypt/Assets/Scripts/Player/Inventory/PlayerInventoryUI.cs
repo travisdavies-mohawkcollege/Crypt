@@ -11,6 +11,7 @@ public class PlayerInventoryUI : MonoBehaviour
     [SerializeField] private InventorySelectionPanel selectPrefab;
     [SerializeField] private GameObject bankButton;
     [SerializeField] private GameObject playerButton;
+    [SerializeField] private InventoryTooltipUI itemTooltip;
     public RectTransform canvasRectTransform;
     private InventorySortMode currentSortMode = InventorySortMode.ItemType;
     public Transform content;
@@ -21,6 +22,8 @@ public class PlayerInventoryUI : MonoBehaviour
 
     private void OnDisable()
     {
+        itemTooltip?.Hide();
+
         if (displayedInventory != null) displayedInventory.Changed -= Refresh;
         if (PlayerManager.Instance != null) PlayerManager.Instance.PlayerEquipment.Changed -= Refresh;
     }
@@ -74,7 +77,7 @@ public class PlayerInventoryUI : MonoBehaviour
             if (!itemCatalog.TryGetItemDefinition(entry.item.definitionID, out ItemDefinition definition)) continue;
 
             InventoryRow row = Instantiate(rowPrefab, content);
-            row.Initialize(entry, definition, HandleEntrySelected);
+            row.Initialize(entry, definition, HandleEntrySelected, itemTooltip);
             rows.Add(row);
         }
     }

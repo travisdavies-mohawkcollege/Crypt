@@ -10,6 +10,7 @@ public class PlayerStatsPanel : MonoBehaviour
     private void Awake()
     {
         if (playerCombatStats == null) playerCombatStats = GetComponentInParent<PlayerCombatStats>();
+        if(statsText != null) statsText.richText = true;
     }
 
     private void OnEnable()
