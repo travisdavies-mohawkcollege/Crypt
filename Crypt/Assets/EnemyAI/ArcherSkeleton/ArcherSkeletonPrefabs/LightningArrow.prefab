@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792b252af09d1904a82d3b95cdfc0bdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  speed: 10
+  speed: 11
   lifetime: 6
   armTime: 0
   turnRate: 0
@@ -345,15 +345,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8413145493104568816, guid: 3d7f5ffff0eced34faa2a99bae037dd7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.02
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 8413145493104568816, guid: 3d7f5ffff0eced34faa2a99bae037dd7, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.02
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 8413145493104568816, guid: 3d7f5ffff0eced34faa2a99bae037dd7, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.02
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 8413145493104568816, guid: 3d7f5ffff0eced34faa2a99bae037dd7, type: 3}
       propertyPath: m_LocalPosition.x

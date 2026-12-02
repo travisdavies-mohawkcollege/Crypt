@@ -226,7 +226,7 @@ Material:
     - _DistortionExp: 1
     - _DistortionExp2: 1
     - _DstBlend: 0
-    - _Eta: -0.1
+    - _Eta: 0
     - _EtaAAEdgesFix: 0
     - _EtaEdgesFix: 0
     - _EtaFresnelExp: 3

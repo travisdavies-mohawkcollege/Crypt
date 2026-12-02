@@ -1334,7 +1334,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 2000
-  field of view: 75
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -2835,7 +2835,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 2000
-  field of view: 75
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -7164,7 +7164,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 75
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 2000
@@ -12464,6 +12464,17 @@ MonoBehaviour:
   flamethrowerHeldSFX: {fileID: 8300000, guid: ffdd2e226ae43304e92d35efe9536b29, type: 3}
   flamethrowerReleaseSFX: {fileID: 8300000, guid: 7deaffd4535ce8b43a0dcba505bd76d5, type: 3}
   passiveEffectAttackHideDuration: 0.25
+  flameSnapExplosionSFX: {fileID: 8300000, guid: 62efeee45a4f8f546b65e15a387548d4, type: 3}
+  flameSnapSFX: {fileID: 8300000, guid: b4c8e7e3a43087e4ea7ee362ae607f42, type: 3}
+  LightningDashSFX: {fileID: 8300000, guid: 0df46b218bc6ba643891a61917e2470d, type: 3}
+  LightningChainSFX: {fileID: 8300000, guid: 7aedfef156572404b9589e27ba44ef06, type: 3}
+  WindAuraSFX: {fileID: 8300000, guid: 719a3a94b8385714bbade043e965fc92, type: 3}
+  WindBladeSFX: {fileID: 8300000, guid: da2a4b4f4e17a50469c1eb8ff6505967, type: 3}
+  PortalEnterSFX: {fileID: 8300000, guid: f71e7d486c62bea4897979f81c46e523, type: 3}
+  OpenChestSFX: {fileID: 8300000, guid: c1bad2c1e035a6a4aa5e9bef2f7bf252, type: 3}
+  LootIndicatorAuraSFX: {fileID: 8300000, guid: 41de4a4932621294e956735e826cb685, type: 3}
+  IceShotgunSFX: {fileID: 8300000, guid: 31b81d41ef77739489c8e5d6d60e7e8d, type: 3}
+  IceSniperSFX: {fileID: 8300000, guid: 34cadfab0321487458db52f171282052, type: 3}
   dashWind: {fileID: 7497821937574151544}
   dashWindDuration: 0.3
   airBuffDuration: 7
@@ -14339,7 +14350,7 @@ Camera:
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
-  m_FOVAxisMode: 0
+  m_FOVAxisMode: 1
   m_Iso: 200
   m_ShutterSpeed: 0.005
   m_Aperture: 16
@@ -14359,7 +14370,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 2000
-  field of view: 75
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -21358,19 +21369,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 207495765307802987, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
       propertyPath: ShapeModule.m_Scale.x
-      value: 1.3641368
+      value: 1.0264004
       objectReference: {fileID: 0}
     - target: {fileID: 207495765307802987, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
       propertyPath: ShapeModule.m_Scale.y
-      value: 0.76732695
+      value: 0.57735026
       objectReference: {fileID: 0}
     - target: {fileID: 207495765307802987, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 1.3641368
+      value: 1.0264004
       objectReference: {fileID: 0}
     - target: {fileID: 207495765307802987, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
       propertyPath: InitialModule.startSizeY.scalar
-      value: 0.76732695
+      value: 0.57735026
       objectReference: {fileID: 0}
     - target: {fileID: 3110208811200968691, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
       propertyPath: sourceCamera

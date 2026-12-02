@@ -19,7 +19,7 @@ MonoBehaviour:
   weaponPrefab: {fileID: 8498560946472604914, guid: 1a48896fbc262284883c90a3351de664, type: 3}
   weaponPosition: {x: 0.02, y: 0, z: -0.12}
   weaponRotation: {x: 0, y: -20, z: 0}
-  combatRange: 1.5
+  combatRange: 1
   maxHealth: 50
   damage: 8
   walkSpeed: 2
@@ -28,7 +28,7 @@ MonoBehaviour:
   sightRange: 20
   sightAngle: 90
   noticeTime: 1.2
-  forgetTime: 4
+  forgetTime: 10
   maxLevel: 60
   healthGrowth: 0.15
   damageGrowth: 0.1
