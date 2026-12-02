@@ -146,6 +146,11 @@ public class Chest : MonoBehaviour, IInteractable
         {
             opened = true;
             interactText = "Empty Chest";
+
+            if (player != null && player.TryGetComponent(out PlayerAudioController playerAudio))
+            {
+                playerAudio.PlayOpenChest();
+            }
         }
 
         Debug.Log($"Opened level {dungeonLevel} chest and dropped {droppedEntries} inventory entries.");

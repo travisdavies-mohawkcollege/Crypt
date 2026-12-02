@@ -12,6 +12,7 @@ public class DroppedItem : MonoBehaviour, IInteractable
     private int quantity;
     private ItemDefinition itemDefinition;
     [SerializeField] private ParticleSystem lootBeam;
+    [SerializeField] private AudioSource lootAuraSource;
 
     [Header("Rarity Beam Gradients")]
     [SerializeField] private Gradient commonGradient = new();
@@ -64,8 +65,7 @@ public class DroppedItem : MonoBehaviour, IInteractable
         interactText = $"Pick up {itemDefinition.ItemName}";
 
         SetLootBeamColour(itemDefinition.ItemRarity);
-
-
+        StartLootAura();
 
         return true;
     }
@@ -100,10 +100,20 @@ public class DroppedItem : MonoBehaviour, IInteractable
         if (inventoryComponent.TryAdd(associatedItem, quantity))
         {
             Debug.Log($"Picked up {quantity} {itemDefinition.ItemName}.");
+            if (lootAuraSource != null) lootAuraSource.Stop();
             lootBeam.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             lootBeam.Clear();
             Destroy(gameObject);
         }
+    }
+
+    private void StartLootAura()
+    {
+        if (lootAuraSource == null || lootAuraSource.clip == null) return;
+
+        lootAuraSource.loop = true;
+        lootAuraSource.time = Random.Range(0f, lootAuraSource.clip.length);
+        lootAuraSource.Play();
     }
 
     private void SetLootBeamColour(Rarity rarity)

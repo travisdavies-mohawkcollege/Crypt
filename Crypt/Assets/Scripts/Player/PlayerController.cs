@@ -723,7 +723,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
-                    if (playerAudio != null) playerAudio.PlayWindBlade();
                 }
 
                 if (phase == AttackInputPhase.Held)
@@ -866,7 +865,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
-                    if (playerAudio != null) playerAudio.PlayWindBlade();
                 }
 
                 if (phase == AttackInputPhase.Held)
