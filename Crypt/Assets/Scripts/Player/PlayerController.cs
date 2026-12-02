@@ -116,22 +116,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
     [SerializeField] private ParticleSystem arcanePassive;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource oneShotSource;
-    [SerializeField] private AudioSource heldSource;
-    [SerializeField] private AudioClip flamethrowerPressSFX;
-    [SerializeField] private AudioClip flamethrowerHeldSFX;
-    [SerializeField] private AudioClip flamethrowerReleaseSFX;
-    [SerializeField] private AudioClip flameSnapExplosionSFX;
-    [SerializeField] private AudioClip flameSnapSFX;
-    [SerializeField] private AudioClip LightningDashSFX;
-    [SerializeField] private AudioClip LightningChainSFX;
-    [SerializeField] private AudioClip WindAuraSFX;
-    [SerializeField] private AudioClip WindBladeSFX;
-    [SerializeField] private AudioClip PortalEnterSFX;
-    [SerializeField] private AudioClip OpenChestSFX;
-    [SerializeField] private AudioClip LootIndicatorAuraSFX;
-    [SerializeField] private AudioClip IceShotgunSFX;
-    [SerializeField] private AudioClip IceSniperSFX;
+    [SerializeField] private PlayerAudioController playerAudio;
 
     [SerializeField] private float passiveEffectAttackHideDuration = 0.25f;
     private bool passiveWeaponEffectSuppressed;
@@ -179,6 +164,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         if (elementalMana == null) elementalMana = GetComponent<PlayerElementalMana>();
         if (weaponDamage == null) weaponDamage = GetComponent<WeaponDamage>();
         if (chainLightningAttack == null) chainLightningAttack = GetComponent<ChainLightningAttack>();
+        if (playerAudio == null) playerAudio = GetComponent<PlayerAudioController>();
     }
 
     private void Start()
@@ -230,7 +216,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         flamethrowerManaLockedUntilRelease = false;
         passiveWeaponEffectSuppressed = false;
         passiveWeaponEffectResumeTimer = 0f;
-        StopHeldSound();
+        if (playerAudio != null) playerAudio.StopAllLoops();
         StopAllPassiveElementEffects();
 
         if (SettingsManager.Instance != null) SettingsManager.Instance.SettingsChanged -= ApplySettings; ;
@@ -687,7 +673,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("Flamethrower");
                     if (!flamethrower.isPlaying) flamethrower.Play();
-                    PlayPressSound(flamethrowerPressSFX);
+                    if (playerAudio != null) playerAudio.StartFlamethrower();
                 }
 
                 if (phase == AttackInputPhase.Held)
@@ -695,7 +681,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     if(!flamethrowerActive) break;
                     handAnimator.SetBool("Shooting", true);
                     if (!flamethrower.isPlaying) flamethrower.Play();
-                    PlayHeldSound(flamethrowerHeldSFX);
                 }
                 break;
 
@@ -706,6 +691,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float iceSniperDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceSniper);
                 handAnimator.SetTrigger("IceSniper");
                 PlayAttackParticles(iceSniper, iceSniperDamage);
+                if (playerAudio != null) playerAudio.PlayIceSniper();
                 break;
 
             case EElements.Stone:
@@ -737,20 +723,20 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
-                    //PlayPressSound(flamethrowerPressSFX);
+                    if (playerAudio != null) playerAudio.PlayWindBlade();
                 }
 
                 if (phase == AttackInputPhase.Held)
                 {
                     handAnimator.SetBool("Shooting", true);
                     if (!airSlash.isPlaying) airSlash.Play();
-                    //PlayHeldSound(flamethrowerHeldSFX);
                 }
                 break;
 
             case EElements.Lightning:
                 if (phase == AttackInputPhase.Released)
                 {
+                    if (playerAudio != null) playerAudio.StopLightningChain();
                     SetPassiveWeaponEffectSuppressed(false);
                     handAnimator.SetBool("Shooting", false);
                     break;
@@ -758,6 +744,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (!TrySpendWeaponMana(mainHandWeapon, phase, false))
                 {
+                    if (playerAudio != null) playerAudio.StopLightningChain();
                     SetPassiveWeaponEffectSuppressed(false);
                     handAnimator.SetBool("Shooting", false);
                     break;
@@ -767,7 +754,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 handAnimator.SetBool("Shooting", true);
                 float chainDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ChainLightning);
                 chainLightningAttack.SetDamage(chainDamage);
-                chainLightningAttack.TryFire();
+                if (chainLightningAttack.TryFire() && playerAudio != null) playerAudio.StartLightningChain();
                 break;
 
             case EElements.Arcane:
@@ -830,7 +817,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("Flamethrower");
                     if (!flamethrower.isPlaying) flamethrower.Play();
-                    PlayPressSound(flamethrowerPressSFX);
+                    if (playerAudio != null) playerAudio.StartFlamethrower();
                 }
 
                 if (phase == AttackInputPhase.Held)
@@ -838,7 +825,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     if(!flamethrowerActive) break;
                     handAnimator.SetBool("Shooting", true);
                     if (!flamethrower.isPlaying) flamethrower.Play();
-                    PlayHeldSound(flamethrowerHeldSFX);
                 }
                 break;
 
@@ -849,6 +835,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float iceSniperDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceSniper);
                 handAnimator.SetTrigger("IceSniper");
                 PlayAttackParticles(iceSniper, iceSniperDamage);
+                if (playerAudio != null) playerAudio.PlayIceSniper();
                 break;
             case EElements.Stone:
                 //Off hand primary stone attack.
@@ -879,20 +866,20 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
-                    //PlayPressSound(flamethrowerPressSFX);
+                    if (playerAudio != null) playerAudio.PlayWindBlade();
                 }
 
                 if (phase == AttackInputPhase.Held)
                 {
                     handAnimator.SetBool("Shooting", true);
                     if (!airSlash.isPlaying) airSlash.Play();
-                    //PlayHeldSound(flamethrowerHeldSFX);
                 }
                 break;
 
             case EElements.Lightning:
                 if (phase == AttackInputPhase.Released)
                 {
+                    if (playerAudio != null) playerAudio.StopLightningChain();
                     SetPassiveWeaponEffectSuppressed(false);
                     handAnimator.SetBool("Shooting", false);
                     break;
@@ -900,6 +887,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (!TrySpendWeaponMana(offHandWeapon, phase, false))
                 {
+                    if (playerAudio != null) playerAudio.StopLightningChain();
                     SetPassiveWeaponEffectSuppressed(false);
                     handAnimator.SetBool("Shooting", false);
                     break;
@@ -909,7 +897,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 handAnimator.SetBool("Shooting", true);
                 float chainDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ChainLightning);
                 chainLightningAttack.SetDamage(chainDamage);
-                chainLightningAttack.TryFire();
+                if (chainLightningAttack.TryFire() && playerAudio != null) playerAudio.StartLightningChain();
                 break;
 
             case EElements.Arcane:
@@ -951,6 +939,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(mainHandWeapon, phase, true)) break;
                 HidePassiveWeaponEffectBriefly();
+                if (playerAudio != null) playerAudio.PlayFlameSnap();
 
                 handAnimator.SetTrigger("Fire");
                 handAnimator.SetTrigger("FlameSnap");
@@ -964,6 +953,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     GameObject impact = Instantiate(flameSnap, hit.point, Quaternion.LookRotation(hit.normal));
                     SetAttackDamage(impact, damage);
                     Destroy(impact, 2f);
+                    if (playerAudio != null) playerAudio.PlayFlameSnapExplosion();
                 }
                 break;
 
@@ -974,6 +964,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float iceShotgunDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceShotgun);
                 PlayAttackParticles(iceShotgun, iceShotgunDamage);
                 handAnimator.SetTrigger("IceShotgun");
+                if (playerAudio != null) playerAudio.PlayIceShotgun();
                 break;
 
             case EElements.Stone:
@@ -993,6 +984,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 airBuffTimer = airBuffDuration;
                 if (!airBuff.isPlaying) airBuff.Play();
                 handAnimator.SetTrigger("AirBuff");
+                if (playerAudio != null) playerAudio.PlayWindAura();
                 break;
 
             case EElements.Lightning:
@@ -1003,6 +995,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float thunderDashDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ThunderDash);
                 ThunderDash(thunderDashDamage);
                 handAnimator.SetTrigger("ThunderDash");
+                if (playerAudio != null) playerAudio.PlayLightningDash();
                 break;
 
             case EElements.Arcane:
@@ -1044,6 +1037,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(offHandWeapon, phase, true)) break;
                 HidePassiveWeaponEffectBriefly();
+                if (playerAudio != null) playerAudio.PlayFlameSnap();
 
                 handAnimator.SetTrigger("Fire");
                 handAnimator.SetTrigger("FlameSnap");
@@ -1057,6 +1051,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                     GameObject impact = Instantiate(flameSnap, hit.point, Quaternion.LookRotation(hit.normal));
                     SetAttackDamage(impact, damage);
                     Destroy(impact, 2f);
+                    if (playerAudio != null) playerAudio.PlayFlameSnapExplosion();
                 }
                 break;
 
@@ -1067,6 +1062,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float iceShotgunDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceShotgun);
                 handAnimator.SetTrigger("IceShotgun");
                 PlayAttackParticles(iceShotgun, iceShotgunDamage);
+                if (playerAudio != null) playerAudio.PlayIceShotgun();
                 break;
 
             case EElements.Stone:
@@ -1086,6 +1082,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 airBuffTimer = airBuffDuration;
                 if (!airBuff.isPlaying) airBuff.Play();
                 handAnimator.SetTrigger("AirBuff");
+                if (playerAudio != null) playerAudio.PlayWindAura();
                 break;
 
             case EElements.Lightning:
@@ -1096,6 +1093,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 float thunderDashDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ThunderDash);
                 ThunderDash(thunderDashDamage);
                 handAnimator.SetTrigger("ThunderDash");
+                if (playerAudio != null) playerAudio.PlayLightningDash();
                 break;
 
             case EElements.Arcane:
@@ -1250,40 +1248,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         playerUI.OpenRuneSelection(pedastal, equippedRuneID);
     }
 
-    //Audio Jank
-    public void PlayPressSound(AudioClip soundEffect)
-    {
-        if(soundEffect == null || oneShotSource == null) return;
-        oneShotSource.PlayOneShot(soundEffect);
-    }
-
-    public void PlayHeldSound(AudioClip soundEffect)
-    {
-        if(soundEffect == null || heldSource == null) return;
-        if(heldSource.isPlaying && heldSource.clip == soundEffect) return;
-
-        heldSource.clip = soundEffect;
-        heldSource.loop = true;
-        heldSource.Play();
-    }
-
-    public void PlayReleaseSound(AudioClip soundEffect)
-    {
-        StopHeldSound();
-
-        if(soundEffect == null || oneShotSource == null) return;
-        oneShotSource.PlayOneShot(soundEffect);
-    }
-
-    private void StopHeldSound()
-    {
-        if(heldSource == null) return;
-
-        heldSource.Stop();
-        heldSource.clip = null;
-        heldSource.loop = false;
-    }
-
     private void ApplySettings()
     {
         SettingsManager settings = SettingsManager.Instance;
@@ -1314,9 +1278,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         flamethrowerActive = false;
         handAnimator.SetBool("Shooting", false);
         if(flamethrower != null && flamethrower.isPlaying) flamethrower.Stop();
-        StopHeldSound();
+        if (playerAudio != null) playerAudio.StopFlamethrower(shouldPlayRelease);
         SetPassiveWeaponEffectSuppressed(false);
-        if(shouldPlayRelease) PlayPressSound(flamethrowerReleaseSFX);
     }
 
     private void StopAirSlash()
@@ -1325,7 +1288,6 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         handAnimator.SetBool("Shooting", false);
         if (wasPlaying) airSlash.Stop();
         SetPassiveWeaponEffectSuppressed(false);
-        //if (wasPlaying) PlayReleaseSound(flamethrowerReleaseSFX);
     }
 
     private void StopAirBuff()
