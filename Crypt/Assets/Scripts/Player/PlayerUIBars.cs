@@ -26,6 +26,7 @@ public class PlayerUIBars : MonoBehaviour
 
     [Header("Gold")]
     [SerializeField] private TextMeshProUGUI goldText;
+    [SerializeField] private TextMeshProUGUI levelText;
 
     private const string GoldDefinitionID = "resource.gold";
     private Inventory playerInventory;
@@ -50,7 +51,9 @@ public class PlayerUIBars : MonoBehaviour
 
         playerInventory = PlayerManager.Instance.PlayerInventory;
         playerInventory.Changed += RefreshGold;
+        PlayerManager.Instance.LevelUp += RefreshLevel;
         RefreshGold();
+        RefreshLevel();
     }
 
     private void OnDisable()
@@ -59,6 +62,12 @@ public class PlayerUIBars : MonoBehaviour
         if (playerController != null) playerController.ActiveElementChanged -= RefreshMana;
         if (elementalMana != null) elementalMana.Changed -= RefreshMana;
         if (playerInventory != null) playerInventory.Changed -= RefreshGold;
+        PlayerManager.Instance.LevelUp -= RefreshLevel;
+    }
+
+    private void RefreshLevel()
+    {
+        levelText.text = $"Level: {PlayerManager.Instance.playerLevel}";
     }
 
     private void RefreshUI()

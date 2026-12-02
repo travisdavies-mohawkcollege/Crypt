@@ -7,6 +7,8 @@ public class EnemyHealthBar : MonoBehaviour
     [SerializeField] private EnemyAI enemy;
     [SerializeField] private Image healthFill;
     [SerializeField] private TextMeshProUGUI enemyName;
+    [SerializeField] private TextMeshProUGUI level;
+    private int displayedLevel = 0;
 
     private Camera gameplayCamera;
 
@@ -24,9 +26,15 @@ public class EnemyHealthBar : MonoBehaviour
         if (enemy == null || healthFill == null)
             return;
 
+        if (enemy != null && enemy.isInitialized && level != null && displayedLevel != enemy.level)
+        {
+            displayedLevel = enemy.level;
+            level.text = $"Level: {enemy.level}";
+        }
+
         float maxHealth = enemy.Stats.maxHealth;
 
-        healthFill.fillAmount = maxHealth > 0f ? Mathf.Clamp01(enemy.currentHealth / maxHealth): 0f;
+        healthFill.fillAmount = maxHealth > 0f ? Mathf.Clamp01(enemy.currentHealth / maxHealth) : 0f;
 
         FaceCamera();
     }
