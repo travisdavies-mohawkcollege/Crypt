@@ -24,9 +24,7 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: eccc0934a4c2a0b499270ffed865aefc, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _RIMENABLED_ON
-  - _RIMNOISECAENABLED_ON
+  m_ValidKeywords: []
   m_InvalidKeywords:
   - _EMISSION
   - _KEYWORD0_ON
@@ -278,8 +276,8 @@ Material:
     - _Parallax: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RIMENABLED: 1
-    - _RIMNOISECAENABLED: 1
+    - _RIMENABLED: 0
+    - _RIMNOISECAENABLED: 0
     - _RefractionCA: 0
     - _RefractionExp: 1
     - _RefractionExp2: 1
