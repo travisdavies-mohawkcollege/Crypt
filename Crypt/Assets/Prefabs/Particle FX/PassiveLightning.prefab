@@ -80,7 +80,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 1.1
+      scalar: 0.7
       minScalar: 0.5
       maxCurve:
         serializedVersion: 2
@@ -197,8 +197,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 2
-      minScalar: 1
+      scalar: 0.9
+      minScalar: 0.8
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -415,12 +415,12 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
   EmissionModule:
-    enabled: 1
+    enabled: 0
     serializedVersion: 4
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 85
+      scalar: 40
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -627,17 +627,17 @@ ParticleSystem:
         key0: {r: 0.9150943, g: 0.90530086, b: 0, a: 1}
         key1: {r: 0, g: 0.7875297, b: 1, a: 1}
         key2: {r: 0.9698173, g: 1, b: 0.2028302, a: 1}
-        key3: {r: 0, g: 0, b: 0, a: 0}
-        key4: {r: 0.79822415, g: 0.8207547, b: 0, a: 0}
-        key5: {r: 0, g: 0, b: 0, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0.53333336}
+        key4: {r: 0.2971698, g: 0.9302738, b: 1, a: 0}
+        key5: {r: 0.79822415, g: 0.8207547, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
         ctime1: 5012
         ctime2: 15998
         ctime3: 32382
-        ctime4: 65535
-        ctime5: 0
+        ctime4: 47609
+        ctime5: 65535
         ctime6: 0
         ctime7: 0
         atime0: 0
@@ -650,7 +650,7 @@ ParticleSystem:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: 0
-        m_NumColorKeys: 5
+        m_NumColorKeys: 6
         m_NumAlphaKeys: 4
       minGradient:
         serializedVersion: 2
@@ -763,7 +763,7 @@ ParticleSystem:
     tilesY: 2
     animationType: 0
     rowIndex: 0
-    cycles: 1
+    cycles: 2
     uvChannelMask: -1
     rowMode: 1
     sprites:
@@ -2285,7 +2285,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 20b24c0ac6b3eca4caea6eb6d0bd5f43, type: 2}
+  - {fileID: 2100000, guid: e9bbe326f4906ae46a1fcd859d685e7c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
