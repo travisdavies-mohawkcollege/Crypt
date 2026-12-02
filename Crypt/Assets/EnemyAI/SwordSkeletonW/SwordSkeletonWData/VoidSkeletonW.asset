@@ -22,8 +22,8 @@ MonoBehaviour:
   combatRange: 1.5
   maxHealth: 50
   damage: 8
-  walkSpeed: 1.5
-  runSpeed: 4.5
+  walkSpeed: 2
+  runSpeed: 8
   alertedSpeed: 2.2
   sightRange: 20
   sightAngle: 90

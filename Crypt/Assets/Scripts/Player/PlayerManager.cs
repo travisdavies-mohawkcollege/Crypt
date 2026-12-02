@@ -28,6 +28,7 @@ public class PlayerManager : MonoBehaviour
     private bool startingItemsGranted;
     public int playerLevel{ get; private set; }
     public int playerCurrentXP;
+    public event Action LevelUp;
     public PlayerCombatStats PlayerCombatStats { get; private set; }
 
     private void Awake()
@@ -265,12 +266,12 @@ public class PlayerManager : MonoBehaviour
 
         playerCurrentXP += amount;
         Debug.Log($"Gained {amount} xp for a total of {playerCurrentXP}");
-        if(playerCurrentXP >= TotalXPToNextLevel(playerLevel) && playerLevel < 50)
+        while(playerCurrentXP >= TotalXPToNextLevel(playerLevel) && playerLevel < 50)
         {
             playerLevel += 1;
             Debug.Log($"Player levelled up to {playerLevel}");
+            LevelUp.Invoke();
         } 
-        //Make level up event to trigger other logic?
         return true;
     }
 

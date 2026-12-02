@@ -1,9 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class IceShotgun : MonoBehaviour
+public class IceShotgun : MonoBehaviour, IAttack
 {
     private ParticleSystem particles;
+    public float Damage { get; set; }
     private List<ParticleCollisionEvent> collisionEvents = new List<ParticleCollisionEvent>();
 
     void Start()
@@ -14,6 +15,8 @@ public class IceShotgun : MonoBehaviour
     void OnParticleCollision(GameObject other)
     {
         IElementalDamageable damageable = other.GetComponentInParent<IElementalDamageable>();
+        Component target = damageable as Component;
+        if(target == null || target.GetComponentInParent<PlayerController>() != null) return;
         if (damageable != null)
         {
             int collisionCount = particles.GetCollisionEvents(other, collisionEvents);
@@ -22,10 +25,15 @@ public class IceShotgun : MonoBehaviour
 
             for (int i = 0; i < collisionCount; i++)
             {
-                totalDamage += Random.Range(1,4);
+                totalDamage += Damage;
             }
 
             damageable.TakeDamage(totalDamage, Element.Ice);
         }
+    }
+
+    public void SetDamage(float damage)
+    {
+        Damage = damage;
     }
 }

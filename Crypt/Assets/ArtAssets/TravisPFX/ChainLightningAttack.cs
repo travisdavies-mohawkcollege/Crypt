@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ChainLightningAttack : MonoBehaviour
+public class ChainLightningAttack : MonoBehaviour, IAttack
 {
+    public float Damage { get; set; }
+
     [Header("References")]
     [SerializeField] private Transform shootingPoint;
     [SerializeField] private ChainLightningEffect lightningEffect;
@@ -31,7 +33,7 @@ public class ChainLightningAttack : MonoBehaviour
 
         for (int i = 0; i < targets.Count; i++)
         {
-            float damage = Mathf.Max(1f, 10f - i * 2f);
+            float damage = Mathf.Max(1f, Damage * (1f - i * 0.2f));
             DamageUtil.Hit(targets[i], damage, Element.Lightning);
         }
 
@@ -44,6 +46,11 @@ public class ChainLightningAttack : MonoBehaviour
 
         nextFireTime = Time.time + fireInterval;
         Fire();
+    }
+
+    public void SetDamage(float damage)
+    {
+        Damage = damage;
     }
 
     private Transform FindInitialTarget()

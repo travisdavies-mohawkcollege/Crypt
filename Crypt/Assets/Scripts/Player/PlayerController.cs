@@ -3,7 +3,6 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
-using Unity.Hierarchy.Editor;
 using System.Collections.Generic;
 
 
@@ -100,6 +99,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
     [SerializeField] private ParticleSystem iceShotgun;
     [SerializeField] private ParticleSystem airSlash;
     [SerializeField] private ParticleSystem airBuff;
+
+    [Header("Attack Scripts")]
+    [SerializeField] private WeaponDamage weaponDamage;
     [SerializeField] private ChainLightningAttack chainLightningAttack;
     [SerializeField] private LightningArc chainLightningPrefab;
 
@@ -158,6 +160,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         equipSecondaryAction = primaryAttackAction.action.actionMap.FindAction("EquipSecondary");
         unequipAction = primaryAttackAction.action.actionMap.FindAction("Unequip");
         if (elementalMana == null) elementalMana = GetComponent<PlayerElementalMana>();
+        if (weaponDamage == null) weaponDamage = GetComponent<WeaponDamage>();
         if (chainLightningAttack == null) chainLightningAttack = GetComponent<ChainLightningAttack>();
     }
 
@@ -614,6 +617,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (phase == AttackInputPhase.Pressed)
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.Flamethrower);
+                    SetAttackDamage(flamethrower.gameObject, damage);
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("Flamethrower");
                     if (!flamethrower.isPlaying) flamethrower.Play();
@@ -631,8 +636,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
             case EElements.Ice:
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(mainHandWeapon, phase, false)) break;
+                float iceSniperDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceSniper);
                 handAnimator.SetTrigger("IceSniper");
-                PlayAttackParticles(iceSniper);
+                PlayAttackParticles(iceSniper, iceSniperDamage);
                 break;
 
             case EElements.Stone:
@@ -658,6 +664,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (phase == AttackInputPhase.Pressed)
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.AirSlash);
+                    SetAttackDamage(airSlash.gameObject, damage);
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
@@ -686,6 +694,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 }
 
                 handAnimator.SetBool("Shooting", true);
+                float chainDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ChainLightning);
+                chainLightningAttack.SetDamage(chainDamage);
                 chainLightningAttack.TryFire();
                 break;
 
@@ -738,6 +748,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (phase == AttackInputPhase.Pressed)
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.Flamethrower);
+                    SetAttackDamage(flamethrower.gameObject, damage);
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("Flamethrower");
                     if (!flamethrower.isPlaying) flamethrower.Play();
@@ -755,8 +767,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
             case EElements.Ice:
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(offHandWeapon, phase, false)) break;
+                float iceSniperDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceSniper);
                 handAnimator.SetTrigger("IceSniper");
-                PlayAttackParticles(iceSniper);
+                PlayAttackParticles(iceSniper, iceSniperDamage);
                 break;
             case EElements.Stone:
                 //Off hand primary stone attack.
@@ -781,6 +794,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (phase == AttackInputPhase.Pressed)
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.AirSlash);
+                    SetAttackDamage(airSlash.gameObject, damage);
                     handAnimator.SetBool("Shooting", true);
                     handAnimator.SetTrigger("AirSlash");
                     if (!airSlash.isPlaying) airSlash.Play();
@@ -809,6 +824,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 }
 
                 handAnimator.SetBool("Shooting", true);
+                float chainDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ChainLightning);
+                chainLightningAttack.SetDamage(chainDamage);
                 chainLightningAttack.TryFire();
                 break;
 
@@ -859,7 +876,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (Physics.Raycast(attackRay, out RaycastHit hit, 50f, triggerMask))
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.Flamesnap);
                     GameObject impact = Instantiate(flameSnap, hit.point, Quaternion.LookRotation(hit.normal));
+                    SetAttackDamage(impact, damage);
                     Destroy(impact, 2f);
                 }
                 break;
@@ -867,7 +886,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
             case EElements.Ice:
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(mainHandWeapon, phase, true)) break;
-                PlayAttackParticles(iceShotgun);
+                float iceShotgunDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceShotgun);
+                PlayAttackParticles(iceShotgun, iceShotgunDamage);
                 handAnimator.SetTrigger("IceShotgun");
                 break;
 
@@ -893,7 +913,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 //Main hand secondary lightning attack.
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(mainHandWeapon, phase, false)) break;
-                ThunderDash();
+                float thunderDashDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ThunderDash);
+                ThunderDash(thunderDashDamage);
                 handAnimator.SetTrigger("ThunderDash");
                 break;
 
@@ -944,7 +965,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
 
                 if (Physics.Raycast(attackRay, out RaycastHit hit, 50f, triggerMask))
                 {
+                    float damage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.Flamesnap);
                     GameObject impact = Instantiate(flameSnap, hit.point, Quaternion.LookRotation(hit.normal));
+                    SetAttackDamage(impact, damage);
                     Destroy(impact, 2f);
                 }
                 break;
@@ -952,8 +975,9 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
             case EElements.Ice:
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(offHandWeapon, phase, true)) break;
+                float iceShotgunDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.IceShotgun);
                 handAnimator.SetTrigger("IceShotgun");
-                PlayAttackParticles(iceShotgun);
+                PlayAttackParticles(iceShotgun, iceShotgunDamage);
                 break;
 
             case EElements.Stone:
@@ -978,7 +1002,8 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
                 //Main hand secondary lightning attack.
                 if (phase != AttackInputPhase.Pressed) break;
                 if (!TrySpendWeaponMana(offHandWeapon, phase, true)) break;
-                ThunderDash();
+                float thunderDashDamage = weaponDamage.GetDamage(equippedItem, PlayerAttacks.ThunderDash);
+                ThunderDash(thunderDashDamage);
                 handAnimator.SetTrigger("ThunderDash");
                 break;
 
@@ -988,10 +1013,25 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         }
     }
 
-    private void PlayAttackParticles(ParticleSystem prefab)
+    private void PlayAttackParticles(ParticleSystem prefab, float damage)
     {
         ParticleSystem particles = Instantiate(prefab, attackOrigin.position, attackOrigin.rotation);
+        SetAttackDamage(particles.gameObject, damage);
         particles.Play();
+    }
+
+    private void SetAttackDamage(GameObject attackObject, float damage)
+    {
+        if(attackObject == null) return;
+
+        foreach(MonoBehaviour attackScript in attackObject.GetComponentsInChildren<MonoBehaviour>(true))
+        {
+            if(attackScript is not IAttack attack) continue;
+            attack.SetDamage(damage);
+            return;
+        }
+
+        Debug.LogWarning($"No attack script was found on {attackObject.name}.");
     }
 
     private void HandleAirBuffTimer()
@@ -1192,7 +1232,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         if (wasPlaying) airBuff.Stop();
     }
 
-    public void ThunderDash()
+    public void ThunderDash(float damage)
     {
         CharacterController controller = GetComponent<CharacterController>();
         if (controller == null) return;
@@ -1228,7 +1268,7 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
         {
             IDamageable enemy = hitCollider.GetComponentInParent<IDamageable>();
             if (enemy == null || !damagedEnemies.Add(enemy)) continue;
-            DamageUtil.Hit(hitCollider, 15f, Element.Lightning);
+            DamageUtil.Hit(hitCollider, damage, Element.Lightning);
         }
 
         Physics.SyncTransforms();

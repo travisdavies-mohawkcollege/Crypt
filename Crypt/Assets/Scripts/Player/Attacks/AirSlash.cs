@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AirSlash : MonoBehaviour
+public class AirSlash : MonoBehaviour, IAttack
 {
-    [SerializeField] private float damage = 5f;
+    public float Damage { get; set; }
     [SerializeField] private float damageWindow = 0.2f;
 
     private readonly Dictionary<Component, float> nextDamageTimes = new();
@@ -21,11 +21,16 @@ public class AirSlash : MonoBehaviour
         if (nextDamageTimes.TryGetValue(target, out float nextDamageTime) && Time.time < nextDamageTime) return;
 
         nextDamageTimes[target] = Time.time + damageWindow;
-        DamageUtil.Hit(target, damage, Element.Air);
+        DamageUtil.Hit(target, Damage, Element.Air);
     }
 
     private void OnDisable()
     {
         nextDamageTimes.Clear();
+    }
+
+    public void SetDamage(float damage)
+    {
+        Damage = damage;
     }
 }

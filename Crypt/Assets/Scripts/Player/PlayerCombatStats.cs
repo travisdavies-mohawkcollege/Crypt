@@ -43,18 +43,21 @@ public class PlayerCombatStats : MonoBehaviour
     private void OnEnable()
     {
         SubscribeToEquipmentChanges();
+        SubscribeToPlayerLevel();
         RebuildStats();
     }
 
     private void Start()
     {
         SubscribeToEquipmentChanges();
+        SubscribeToPlayerLevel();
         RebuildStats();
     }
 
     private void OnDisable()
     {
         if (PlayerManager.Instance != null) PlayerManager.Instance.PlayerEquipment.Changed -= HandleEquipmentChanged;
+        if (PlayerManager.Instance != null) PlayerManager.Instance.LevelUp -= PlayerLevelUp;
     }
 
     private void SubscribeToEquipmentChanges()
@@ -64,11 +67,24 @@ public class PlayerCombatStats : MonoBehaviour
         PlayerManager.Instance.PlayerEquipment.Changed += HandleEquipmentChanged;
     }
 
+    private void SubscribeToPlayerLevel()
+    {
+        if (PlayerManager.Instance == null) return;
+        PlayerManager.Instance.LevelUp -= PlayerLevelUp;
+        PlayerManager.Instance.LevelUp += PlayerLevelUp;
+    }
+
     private void HandleEquipmentChanged()
     {
         // Equipment changes rebuild derived totals while preserving current resource amounts.
         RebuildStats();
         LogCurrentStats();
+    }
+
+    private void PlayerLevelUp()
+    {
+        RebuildStats();
+        CurrentHealth = MaxHealth;
     }
 
     public void RebuildStats()
