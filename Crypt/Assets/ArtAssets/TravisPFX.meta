@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Crypt/Assets/EnemyAI/Ent.meta
+guid: 9c6dc4e51c7b4324d9411102482a5010
+========
 guid: 8434a726c5a358a418321cb9584a8f47
+>>>>>>>> origin/main:Crypt/Assets/ArtAssets/TravisPFX.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

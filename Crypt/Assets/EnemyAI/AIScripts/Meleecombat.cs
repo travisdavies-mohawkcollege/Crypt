@@ -43,7 +43,11 @@ public class MeleeCombat : EnemyCombat
         }
 
         if (!PendingReady() || ai.player == null) return;
-        if (Vector3.Distance(transform.position, ai.player.position) > AttackRange) return;
+
+        float flatDist = FlatToPlayer().magnitude;
+        float d3 = Vector3.Distance(transform.position, ai.player.position);
+
+        if (flatDist > AttackRange) return;
 
         DamagePlayer(ai.Stats.damage);
     }

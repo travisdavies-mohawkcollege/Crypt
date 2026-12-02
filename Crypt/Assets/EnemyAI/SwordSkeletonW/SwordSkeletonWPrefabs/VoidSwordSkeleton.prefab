@@ -2252,6 +2252,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   patrolPoints: []
+  trackHead: 1
+  proximitySenseRange: 3.5
   currentState: 0
   awarenessMeter: 0
   currentHealth: 0
@@ -2303,14 +2305,14 @@ MonoBehaviour:
   projectileOrigin: {fileID: 0}
   vfxPoint: {fileID: 0}
   curlFingers: 1
-  curlAxis: {x: 0, y: 0, z: 1}
+  curlAxis: {x: 0, y: -20, z: 1}
   thumbAxis: {x: 0, y: 0, z: 1}
-  thumbCurl: 30
-  indexCurl: 60
-  middleCurl: 60
-  ringCurl: 60
-  pinkyCurl: 60
-  jointScale: {x: 1, y: 1, z: 1}
+  thumbCurl: 10
+  indexCurl: 56
+  middleCurl: 67
+  ringCurl: 40
+  pinkyCurl: 35
+  jointScale: {x: 1.75, y: 0.45, z: 0.35}
   dampArm: 1
   swayDamping: 0.6
   swayAverageTime: 1.5

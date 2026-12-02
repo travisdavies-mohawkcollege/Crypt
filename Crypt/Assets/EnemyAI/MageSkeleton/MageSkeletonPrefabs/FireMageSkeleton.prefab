@@ -3105,6 +3105,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   patrolPoints: []
+  trackHead: 1
+  proximitySenseRange: 3.5
   currentState: 0
   awarenessMeter: 0
   currentHealth: 0
@@ -3126,8 +3128,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e9fcd75a18b15428d459519e0797b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageCombat
-  attackCooldownMin: 1.5
-  attackCooldownMax: 2.5
+  attackCooldownMin: 1
+  attackCooldownMax: 1
   weaponHolder: {fileID: 0}
   weaponBone: 18
   position: {x: 0, y: 0, z: 0}
@@ -3150,8 +3152,8 @@ MonoBehaviour:
   orbPrefab: {fileID: 6237413634616848429, guid: 12fd4e6713b79b44c9ba6d6d2a4b658b, type: 3}
   summonPoint: {fileID: 0}
   summonOffset: {x: 0, y: 2.2, z: 0}
-  castRange: 12
-  aimHeightOffset: 0
+  castRange: 20
+  aimHeightOffset: 0.3
   chargeDuration: 1.2
   startScale: 0.2
 --- !u!65 &6982294163445974450

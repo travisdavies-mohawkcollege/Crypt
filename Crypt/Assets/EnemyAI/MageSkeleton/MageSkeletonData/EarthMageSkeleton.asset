@@ -26,7 +26,7 @@ MonoBehaviour:
   runSpeed: 3.5
   alertedSpeed: 2.2
   sightRange: 20
-  sightAngle: 90
+  sightAngle: 150
   noticeTime: 1.2
   forgetTime: 12
   maxLevel: 60
