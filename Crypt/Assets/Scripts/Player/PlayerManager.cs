@@ -204,6 +204,7 @@ public class PlayerManager : MonoBehaviour
             }
 
             GeneratedItem copiedItem = new GeneratedItem(entry.item.instanceID, entry.item.definitionID, copiedBonuses);
+            copiedItem.upgradeLevel = entry.item.upgradeLevel;
 
             copy.inventoryEntries.Add(new InventoryEntry(copiedItem, entry.quantity));
         }
@@ -240,7 +241,7 @@ public class PlayerManager : MonoBehaviour
 
         playerEquipment.SetEquippedItem(EquipmentSlot.MainHand, fireOrb.instanceID);
 
-        TryAddGold(100);
+        //TryAddGold(100);
 
         startingItemsGranted = true;
     }

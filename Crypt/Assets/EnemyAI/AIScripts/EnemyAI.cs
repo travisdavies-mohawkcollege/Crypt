@@ -391,16 +391,16 @@ public class EnemyAI : MonoBehaviour, IElementalDamageable
         switch (enemyData.EnemyTier)
         {
             case EnemyRarity.Weak:
-                PlayerManager.Instance?.TryAddGold(1);
-                break;
-            case EnemyRarity.Medium:
                 PlayerManager.Instance?.TryAddGold(2);
                 break;
+            case EnemyRarity.Medium:
+                PlayerManager.Instance?.TryAddGold(4);
+                break;
             case EnemyRarity.Strong:
-                PlayerManager.Instance?.TryAddGold(3);
+                PlayerManager.Instance?.TryAddGold(5);
                 break;
             default:
-                PlayerManager.Instance?.TryAddGold(1);
+                PlayerManager.Instance?.TryAddGold(2);
                 return;
 
             
