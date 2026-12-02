@@ -12463,6 +12463,7 @@ MonoBehaviour:
   flamethrowerPressSFX: {fileID: 8300000, guid: 04abc45d0882c1549bbbd1c35e769b1b, type: 3}
   flamethrowerHeldSFX: {fileID: 8300000, guid: ffdd2e226ae43304e92d35efe9536b29, type: 3}
   flamethrowerReleaseSFX: {fileID: 8300000, guid: 7deaffd4535ce8b43a0dcba505bd76d5, type: 3}
+  passiveEffectAttackHideDuration: 0.25
   dashWind: {fileID: 7497821937574151544}
   dashWindDuration: 0.3
   airBuffDuration: 7

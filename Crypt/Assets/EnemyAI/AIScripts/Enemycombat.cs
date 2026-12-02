@@ -881,4 +881,18 @@ public abstract class EnemyCombat : MonoBehaviour
 
         return projectile;
     }
+
+    protected Vector3 GetPlayerBodyAimPoint(float heightOffset = 0f)
+    {
+        if (Player != null && CanSeePlayer)
+        {
+            foreach (Collider playerCollider in Player.GetComponentsInChildren<Collider>())
+            {
+                if (!playerCollider.enabled || playerCollider.isTrigger) continue;
+                return playerCollider.bounds.center + Vector3.up * heightOffset;
+            }
+        }
+
+        return AimPoint + Vector3.up * heightOffset;
+    }
 }

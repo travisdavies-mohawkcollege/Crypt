@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine.InputSystem;
 
 // Renders one bound inventory and creates context actions for its selected entries.
-public class PlayerInventoryUI : MonoBehaviour
+public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
 {
     [SerializeField] private ItemCatalog itemCatalog;
     [SerializeField] private InventoryRow rowPrefab;
@@ -17,15 +17,42 @@ public class PlayerInventoryUI : MonoBehaviour
     public Transform content;
     private Inventory displayedInventory;
     private Inventory transferDestination;
+    private PlayerUIController playerUI;
 
     private List<InventoryRow> rows = new();
 
+    private void Awake()
+    {
+        playerUI = FindAnyObjectByType<PlayerUIController>();
+    }
+
+    public void OpenMenu()
+    {
+        gameObject.SetActive(true);
+        playerUI.RegisterMenu(this);
+    }
+
+    public void CloseMenu()
+    {
+        playerUI.UnregisterMenu(this);
+        gameObject.SetActive(false);
+    }
+
     private void OnDisable()
     {
+        if (playerUI != null) playerUI.UnregisterMenu(this);
+
         itemTooltip?.Hide();
 
-        if (displayedInventory != null) displayedInventory.Changed -= Refresh;
-        if (PlayerManager.Instance != null) PlayerManager.Instance.PlayerEquipment.Changed -= Refresh;
+        if (displayedInventory != null)
+        {
+            displayedInventory.Changed -= Refresh;
+        }
+
+        if (PlayerManager.Instance != null)
+        {
+            PlayerManager.Instance.PlayerEquipment.Changed -= Refresh;
+        }
     }
 
     public void BindInventory(Inventory inventory, Inventory destination = null)
@@ -50,9 +77,7 @@ public class PlayerInventoryUI : MonoBehaviour
 
     public void CloseInventory()
     {
-        gameObject.SetActive(false);
-        PlayerController player = FindAnyObjectByType<PlayerController>();
-        player.SetCursorLocked(true);
+        CloseMenu();
     }
 
     public void Refresh()

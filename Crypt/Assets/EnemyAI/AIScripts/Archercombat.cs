@@ -55,6 +55,7 @@ public class ArcherCombat : EnemyCombat
     public float arrowReleaseTime = 0.8f;
     public Vector3 heldArrowLocalPosition;
     public Vector3 heldArrowLocalRotation;
+    [Min(0.1f)] public float arrowSpeed = 14f;
 
     public bool alignHeldArrowToBowstring = true;
 
@@ -142,7 +143,12 @@ public class ArcherCombat : EnemyCombat
 
         arrow.transform.SetParent(null, true);
 
-        Vector3 aim = AimPoint + Vector3.up * aimHeightOffset;
+        //Vector3 aim = AimPoint + Vector3.up * aimHeightOffset;
+        //arrow.Launch(Player, aim, EnemyDamage, ai.Data.element, transform);
+
+        Vector3 aim = GetPlayerBodyAimPoint(aimHeightOffset);
+        aim = GetPredictedAimPoint(aim);
+        arrow.speed = arrowSpeed;
         arrow.Launch(Player, aim, EnemyDamage, ai.Data.element, transform);
     }
 
@@ -467,5 +473,21 @@ public class ArcherCombat : EnemyCombat
     {
         if (bowstringMesh != null)
             Destroy(bowstringMesh);
+    }
+
+
+    //predictive arrow aim
+    private Vector3 GetPredictedAimPoint(Vector3 aimPoint)
+    {
+        if (Player == null) return aimPoint;
+
+        CharacterController playerController = Player.GetComponent<CharacterController>();
+        if (playerController == null) return aimPoint;
+
+        float distance = Vector3.Distance(transform.position, aimPoint);
+        float travelTime = distance / Mathf.Max(arrowSpeed, 0.1f);
+        travelTime = Mathf.Min(travelTime, 1f);
+
+        return aimPoint + playerController.velocity * travelTime * 0.5f;
     }
 }
