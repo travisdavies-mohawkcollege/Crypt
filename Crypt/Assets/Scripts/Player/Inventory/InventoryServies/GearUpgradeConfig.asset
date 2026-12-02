@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e62a0e13d5c349af97f82c55a0832f38, type: 3}
+  m_Name: GearUpgradeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::GearUpgradeConfig
+  steps:
+  - cost: 5
+    successChance: 1
+  - cost: 10
+    successChance: 0.857
+  - cost: 15
+    successChance: 0.735
+  - cost: 25
+    successChance: 0.63
+  - cost: 40
+    successChance: 0.54
+  - cost: 60
+    successChance: 0.463
+  - cost: 85
+    successChance: 0.397
+  - cost: 115
+    successChance: 0.34
+  - cost: 150
+    successChance: 0.292
+  - cost: 200
+    successChance: 0.25

@@ -1,6 +1,8 @@
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using UnityEngine.XR;
 
 // Context menu that exposes only the actions valid for the selected inventory entry.
@@ -11,6 +13,7 @@ public class InventorySelectionPanel : MonoBehaviour
     public Inventory destinationInventory {get; private set;}
     private ItemDefinition itemDefinition;
     private PlayerInventoryUI playerUI;
+    private GearUpgradeVendor upgradeVendor;
 
     [SerializeField] private TransferService transferService;
     [SerializeField] private GameObject transferButton;
@@ -24,8 +27,10 @@ public class InventorySelectionPanel : MonoBehaviour
     private RectTransform panelRect;
     private Camera uiCamera;
     private int openedFrame;
+    private TMP_Text destroyButtonText;
+    private Button destroyActionButton;
 
-    public void InitializeSelectPanel(InventoryEntry selectedEntry, Inventory source, Inventory destination, PlayerInventoryUI ui, ItemDefinition definition)
+    public void InitializeSelectPanel(InventoryEntry selectedEntry, Inventory source, Inventory destination, PlayerInventoryUI ui, ItemDefinition definition, GearUpgradeVendor vendor = null)
     {
         // Cache the exact source and optional destination so actions operate on the displayed inventories.
         entry = selectedEntry;
@@ -33,6 +38,20 @@ public class InventorySelectionPanel : MonoBehaviour
         destinationInventory = destination;
         playerUI = ui;
         itemDefinition = definition;
+        upgradeVendor = vendor;
+
+        if (upgradeVendor != null)
+        {
+            bool isGear = definition != null && (definition.ItemType == ItemType.Armor || definition.ItemType == ItemType.Weapon);
+
+            if (transferButton != null) transferButton.SetActive(false);
+            if (equipButton != null) equipButton.SetActive(false);
+            if (dropButton != null) dropButton.SetActive(false);
+            if (destroyButton != null) destroyButton.SetActive(isGear);
+            if (destroyButtonText != null) destroyButtonText.text = upgradeVendor.GetUpgradeButtonText(entry?.item, definition);
+            if (destroyActionButton != null) destroyActionButton.interactable = isGear && upgradeVendor.CanUpgrade(entry?.item, definition);
+            return;
+        }
 
         bool isPlayerInventory = PlayerManager.Instance != null && sourceInventory == PlayerManager.Instance.PlayerInventory;
         bool isEquipped = isPlayerInventory && entry?.item != null && PlayerManager.Instance.PlayerEquipment.IsEquipped(entry.item.instanceID);
@@ -41,6 +60,8 @@ public class InventorySelectionPanel : MonoBehaviour
         if (equipButton != null) equipButton.SetActive(isPlayerInventory && definition != null && definition.EquipSlot.Count != 0 && !isEquipped);
         if (dropButton != null) dropButton.SetActive(isPlayerInventory && !isEquipped);
         if (destroyButton != null) destroyButton.SetActive(isPlayerInventory && !isEquipped);
+        if (destroyButtonText != null) destroyButtonText.text = "Destroy";
+        if (destroyActionButton != null) destroyActionButton.interactable = true;
     }
 
     private void Awake()
@@ -50,6 +71,12 @@ public class InventorySelectionPanel : MonoBehaviour
 
         Canvas canvas = GetComponentInParent<Canvas>();
         uiCamera = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+
+        if (destroyButton != null)
+        {
+            destroyButtonText = destroyButton.GetComponentInChildren<TMP_Text>(true);
+            destroyActionButton = destroyButton.GetComponent<Button>();
+        }
     }
 
     private void Update()
@@ -125,6 +152,12 @@ public class InventorySelectionPanel : MonoBehaviour
 
     public void DestroyButton()
     {
+        if (upgradeVendor != null)
+        {
+            HandleUpgrade();
+            return;
+        }
+
         // Destruction is permanent and is therefore limited to unequipped player-owned items.
         if (entry?.item == null || itemDefinition == null || sourceInventory == null) return;
         if (PlayerManager.Instance == null) return;
@@ -141,5 +174,16 @@ public class InventorySelectionPanel : MonoBehaviour
             Debug.Log($"Destroyed {entry.quantity} {itemDefinition.ItemName}.");
             Destroy(gameObject);
         }
+    }
+
+    private void HandleUpgrade()
+    {
+        if (entry?.item == null || sourceInventory == null || upgradeVendor == null) return;
+
+        upgradeVendor.TryUpgrade(sourceInventory, entry.item, out string message);
+        playerUI?.Refresh();
+
+        if (destroyButtonText != null) destroyButtonText.text = message;
+        if (destroyActionButton != null) destroyActionButton.interactable = false;
     }
 }

@@ -75,6 +75,7 @@ public class PlayerUIController : MonoBehaviour
             return;
         }
 
+        inventoryUI.EndUpgradeMode();
         inventoryCanvas.SetActive(true);
         RegisterMenu(inventoryUI);
         inventoryUI.BindInventory(inventoryComponent.Inventory);
@@ -102,10 +103,22 @@ public class PlayerUIController : MonoBehaviour
             return;
         }
 
+        inventoryUI.EndUpgradeMode();
         inventoryCanvas.SetActive(true);
         RegisterMenu(inventoryUI);
 
         inventoryUI.BindInventory(otherInventoryComponent.Inventory, inventoryComponent.Inventory);
+    }
+
+    public void OpenUpgradeInventory(GearUpgradeVendor upgradeVendor)
+    {
+        if (upgradeVendor == null || isPaused || IsAnyMenuOpen) return;
+        if (inventoryComponent == null || !inventoryComponent.HasInventory) return;
+
+        inventoryUI.BeginUpgradeMode(upgradeVendor);
+        inventoryCanvas.SetActive(true);
+        RegisterMenu(inventoryUI);
+        inventoryUI.BindInventory(inventoryComponent.Inventory);
     }
 
     public void OpenRuneSelection(

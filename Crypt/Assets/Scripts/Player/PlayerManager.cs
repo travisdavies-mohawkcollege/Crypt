@@ -240,7 +240,7 @@ public class PlayerManager : MonoBehaviour
 
         playerEquipment.SetEquippedItem(EquipmentSlot.MainHand, fireOrb.instanceID);
 
-        //TryAddGold(100);
+        TryAddGold(100);
 
         startingItemsGranted = true;
     }
