@@ -9,14 +9,25 @@ public class Portal : MonoBehaviour, IInteractable
 
     private SceneController sceneController;
     private PlayerManager playerManager;
+    private bool transitionStarted;
 
     
     public void Interact(PlayerController player)
     {
+        if (player == null || transitionStarted) return;
+
         playerManager = FindAnyObjectByType<PlayerManager>();
-        playerManager.BackupPlayerState();
+        if (playerManager == null) return;
 
         sceneController = FindAnyObjectByType<SceneController>();
+        if (sceneController == null) return;
+
+        transitionStarted = true;
+        playerManager.BackupPlayerState();
+
+        PlayerAudioController playerAudio = player.GetComponent<PlayerAudioController>();
+        if (playerAudio != null) playerAudio.PlayPortalEnter();
+
         sceneController.LoadDungeon();
         Debug.Log($"Scene controller : {sceneController}");
 

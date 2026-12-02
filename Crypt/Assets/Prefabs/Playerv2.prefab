@@ -12681,17 +12681,17 @@ MonoBehaviour:
   flamethrowerPressSFX: {fileID: 8300000, guid: 04abc45d0882c1549bbbd1c35e769b1b, type: 3}
   flamethrowerHeldSFX: {fileID: 8300000, guid: ffdd2e226ae43304e92d35efe9536b29, type: 3}
   flamethrowerReleaseSFX: {fileID: 8300000, guid: 7deaffd4535ce8b43a0dcba505bd76d5, type: 3}
-  flameSnapSFX: {fileID: 8300000, guid: b4c8e7e3a43087e4ea7ee362ae607f42, type: 3}
-  flameSnapExplosionSFX: {fileID: 8300000, guid: 62efeee45a4f8f546b65e15a387548d4, type: 3}
+  flameSnapSFX: {fileID: 8300000, guid: 4fa34852f6c068543b90e87d416895cb, type: 3}
+  flameSnapExplosionSFX: {fileID: 8300000, guid: ac82a24d6b4959545aa8e40b19983c96, type: 3}
   iceShotgunSFX: {fileID: 8300000, guid: 31b81d41ef77739489c8e5d6d60e7e8d, type: 3}
   iceSniperSFX: {fileID: 8300000, guid: 34cadfab0321487458db52f171282052, type: 3}
   windAuraSFX: {fileID: 8300000, guid: 719a3a94b8385714bbade043e965fc92, type: 3}
-  windBladeSFX: {fileID: 8300000, guid: da2a4b4f4e17a50469c1eb8ff6505967, type: 3}
+  windBladeSFX: {fileID: 8300000, guid: d60cd93a5b3728a478c5d77c51130f21, type: 3}
+  windBladeParticles: {fileID: 7961814370453046577}
   lightningDashSFX: {fileID: 8300000, guid: 0df46b218bc6ba643891a61917e2470d, type: 3}
   lightningChainSFX: {fileID: 8300000, guid: 7aedfef156572404b9589e27ba44ef06, type: 3}
   portalEnterSFX: {fileID: 8300000, guid: f71e7d486c62bea4897979f81c46e523, type: 3}
   openChestSFX: {fileID: 8300000, guid: c1bad2c1e035a6a4aa5e9bef2f7bf252, type: 3}
-  lootIndicatorAuraSFX: {fileID: 8300000, guid: 41de4a4932621294e956735e826cb685, type: 3}
 --- !u!1 &5234049529156884623
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAudioController : MonoBehaviour
@@ -20,6 +21,7 @@ public class PlayerAudioController : MonoBehaviour
     [Header("Air")]
     [SerializeField] private AudioClip windAuraSFX;
     [SerializeField] private AudioClip windBladeSFX;
+    [SerializeField] private ParticleSystem windBladeParticles;
 
     [Header("Lightning")]
     [SerializeField] private AudioClip lightningDashSFX;
@@ -28,11 +30,27 @@ public class PlayerAudioController : MonoBehaviour
     [Header("Interaction")]
     [SerializeField] private AudioClip portalEnterSFX;
     [SerializeField] private AudioClip openChestSFX;
-    [SerializeField] private AudioClip lootIndicatorAuraSFX;
+
+    private ParticleSystem.Particle[] windBladeParticleBuffer;
+    private HashSet<uint> previousWindBladeParticles = new();
+    private HashSet<uint> currentWindBladeParticles = new();
+
+    private void Awake()
+    {
+        if (windBladeParticles == null) return;
+        windBladeParticleBuffer = new ParticleSystem.Particle[Mathf.Max(1, windBladeParticles.main.maxParticles)];
+    }
+
+    private void Update()
+    {
+        HandleWindBladeParticles();
+    }
 
     private void OnDisable()
     {
         StopHeldSound();
+        previousWindBladeParticles.Clear();
+        currentWindBladeParticles.Clear();
     }
 
     public void StartFlamethrower()
@@ -81,6 +99,29 @@ public class PlayerAudioController : MonoBehaviour
         PlayOneShot(windBladeSFX);
     }
 
+    private void HandleWindBladeParticles()
+    {
+        if (windBladeParticles == null || windBladeParticleBuffer == null) return;
+
+        int particleCount = windBladeParticles.GetParticles(windBladeParticleBuffer);
+        currentWindBladeParticles.Clear();
+
+        for (int i = 0; i < particleCount; i++)
+        {
+            uint particleID = windBladeParticleBuffer[i].randomSeed;
+            currentWindBladeParticles.Add(particleID);
+
+            if (!previousWindBladeParticles.Contains(particleID))
+            {
+                PlayWindBlade();
+            }
+        }
+
+        HashSet<uint> previousParticles = previousWindBladeParticles;
+        previousWindBladeParticles = currentWindBladeParticles;
+        currentWindBladeParticles = previousParticles;
+    }
+
     public void PlayLightningDash()
     {
         PlayOneShot(lightningDashSFX);
@@ -98,17 +139,12 @@ public class PlayerAudioController : MonoBehaviour
 
     public void PlayPortalEnter()
     {
-        PlayOneShot(portalEnterSFX);
+        PlayPersistentOneShot(portalEnterSFX);
     }
 
     public void PlayOpenChest()
     {
         PlayOneShot(openChestSFX);
-    }
-
-    public void PlayLootIndicatorAura()
-    {
-        PlayOneShot(lootIndicatorAuraSFX);
     }
 
     public void StopAllLoops()
@@ -120,6 +156,30 @@ public class PlayerAudioController : MonoBehaviour
     {
         if (soundEffect == null || oneShotSource == null) return;
         oneShotSource.PlayOneShot(soundEffect);
+    }
+
+    private void PlayPersistentOneShot(AudioClip soundEffect)
+    {
+        if (soundEffect == null) return;
+
+        GameObject soundObject = new GameObject($"Persistent Audio - {soundEffect.name}");
+        DontDestroyOnLoad(soundObject);
+
+        AudioSource source = soundObject.AddComponent<AudioSource>();
+        source.clip = soundEffect;
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 0f;
+
+        if (oneShotSource != null)
+        {
+            source.outputAudioMixerGroup = oneShotSource.outputAudioMixerGroup;
+            source.volume = oneShotSource.volume;
+            source.pitch = oneShotSource.pitch;
+        }
+
+        source.Play();
+        Destroy(soundObject, soundEffect.length + 0.1f);
     }
 
     private void StartHeldSound(AudioClip soundEffect)

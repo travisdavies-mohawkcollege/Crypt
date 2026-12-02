@@ -329,4 +329,16 @@ public class Inventory
 
         return false;
     }
+
+    public bool TrySetUpgradeLevel(string instanceID, int upgradeLevel)
+    {
+        if (!TryFindByInstanceID(instanceID, out InventoryEntry entry) || entry?.item == null)
+        {
+            return false;
+        }
+
+        entry.item.upgradeLevel = Mathf.Clamp(upgradeLevel, 0, 10);
+        Changed?.Invoke();
+        return true;
+    }
 }

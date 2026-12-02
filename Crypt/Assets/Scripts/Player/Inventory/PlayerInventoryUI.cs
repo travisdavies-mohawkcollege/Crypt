@@ -18,6 +18,7 @@ public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
     private Inventory displayedInventory;
     private Inventory transferDestination;
     private PlayerUIController playerUI;
+    private GearUpgradeVendor upgradeVendor;
 
     private List<InventoryRow> rows = new();
 
@@ -34,12 +35,15 @@ public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
 
     public void CloseMenu()
     {
+        EndUpgradeMode();
         playerUI.UnregisterMenu(this);
         gameObject.SetActive(false);
     }
 
     private void OnDisable()
     {
+        EndUpgradeMode();
+
         if (playerUI != null) playerUI.UnregisterMenu(this);
 
         itemTooltip?.Hide();
@@ -75,6 +79,16 @@ public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
         Refresh();
     }
 
+    public void BeginUpgradeMode(GearUpgradeVendor vendor)
+    {
+        upgradeVendor = vendor;
+    }
+
+    public void EndUpgradeMode()
+    {
+        upgradeVendor = null;
+    }
+
     public void CloseInventory()
     {
         CloseMenu();
@@ -100,6 +114,7 @@ public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
         foreach (InventoryEntry entry in sortedEntries)
         {
             if (!itemCatalog.TryGetItemDefinition(entry.item.definitionID, out ItemDefinition definition)) continue;
+            if (upgradeVendor != null && definition.ItemType != ItemType.Armor && definition.ItemType != ItemType.Weapon) continue;
 
             InventoryRow row = Instantiate(rowPrefab, content);
             row.Initialize(entry, definition, HandleEntrySelected, itemTooltip);
@@ -124,7 +139,7 @@ public class PlayerInventoryUI : MonoBehaviour, IPlayerMenu
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRectTransform, Mouse.current.position.ReadValue(), uiCamera, out Vector2 localPoint);
 
-        newPanel.InitializeSelectPanel(entry, displayedInventory, transferDestination, this, definition);
+        newPanel.InitializeSelectPanel(entry, displayedInventory, transferDestination, this, definition, upgradeVendor);
 
         panelRectTransform.anchoredPosition = localPoint;
     }
