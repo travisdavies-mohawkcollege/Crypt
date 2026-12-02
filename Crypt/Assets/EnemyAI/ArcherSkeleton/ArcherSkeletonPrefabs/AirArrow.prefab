@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2310673085840556676}
   - component: {fileID: -2865898281365667099}
   - component: {fileID: -6096478312519972492}
+  - component: {fileID: 8152913130252187608}
   m_Layer: 0
   m_Name: AirArrow
   m_TagString: Untagged
@@ -139,6 +140,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!136 &8152913130252187608
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5199298980902776714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.008684248
+  m_Height: 0.75983524
+  m_Direction: 2
+  m_Center: {x: -0.001301378, y: -0.0008316636, z: -0.12823129}
 --- !u!1001 &4559828869424980855
 PrefabInstance:
   m_ObjectHideFlags: 0
