@@ -121,6 +121,17 @@ public class PlayerController : MonoBehaviour, IDamageable, IElementalDamageable
     [SerializeField] private AudioClip flamethrowerPressSFX;
     [SerializeField] private AudioClip flamethrowerHeldSFX;
     [SerializeField] private AudioClip flamethrowerReleaseSFX;
+    [SerializeField] private AudioClip flameSnapExplosionSFX;
+    [SerializeField] private AudioClip flameSnapSFX;
+    [SerializeField] private AudioClip LightningDashSFX;
+    [SerializeField] private AudioClip LightningChainSFX;
+    [SerializeField] private AudioClip WindAuraSFX;
+    [SerializeField] private AudioClip WindBladeSFX;
+    [SerializeField] private AudioClip PortalEnterSFX;
+    [SerializeField] private AudioClip OpenChestSFX;
+    [SerializeField] private AudioClip LootIndicatorAuraSFX;
+    [SerializeField] private AudioClip IceShotgunSFX;
+    [SerializeField] private AudioClip IceSniperSFX;
 
     [Header("Dash VFX")]
     [SerializeField] private GameObject dashWind;
