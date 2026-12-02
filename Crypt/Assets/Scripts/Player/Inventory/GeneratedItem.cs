@@ -9,6 +9,7 @@ public class GeneratedItem
     public string instanceID;
     public string definitionID;
     public List<GeneratedBonus> bonusStats = new();
+    public int upgradeLevel = 0;
 
     public GeneratedItem(string instanceID, string definitionID, List<GeneratedBonus> bonusStats)
     {

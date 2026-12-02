@@ -1759,7 +1759,7 @@ ParticleSystem:
     radiusScale: 1
     collidesWith:
       serializedVersion: 2
-      m_Bits: 14839
+      m_Bits: 8640
     maxCollisionShapes: 256
     quality: 0
     voxelSize: 0.5
